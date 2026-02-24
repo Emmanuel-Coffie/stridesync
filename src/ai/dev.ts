@@ -1,1 +1,5 @@
-// Flows will be imported for their side effects in this file.
+import { config } from 'dotenv';
+config();
+
+import '@/ai/flows/breakdown-academic-task.ts';
+import '@/ai/flows/suggest-smart-schedule.ts';

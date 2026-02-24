@@ -1,0 +1,23 @@
+
+{
+  "placeholderImages": [
+    {
+      "id": "hero-athlete",
+      "description": "Student athlete studying with sports gear nearby",
+      "imageUrl": "https://picsum.photos/seed/stride1/1200/800",
+      "imageHint": "student athlete"
+    },
+    {
+      "id": "training-session",
+      "description": "Athlete training on a track",
+      "imageUrl": "https://picsum.photos/seed/stride2/600/400",
+      "imageHint": "running track"
+    },
+    {
+      "id": "academic-study",
+      "description": "Books and laptop on a clean desk",
+      "imageUrl": "https://picsum.photos/seed/stride3/600/400",
+      "imageHint": "library study"
+    }
+  ]
+}
