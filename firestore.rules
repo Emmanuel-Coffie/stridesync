@@ -1,0 +1,111 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    /**
+     * StrideSync Security Rules
+     * 
+     * Core Philosophy:
+     * This ruleset implements a strict user-ownership model designed for student-athletes. 
+     * Data is private by default and accessible only to the authenticated user who owns it.
+     * 
+     * Data Structure:
+     * The database is organized hierarchically. All user-specific data (profiles, tasks, 
+     * and training sessions) is nested under a root `/users/{userId}` document. The 
+     * {userId} wildcard in the path corresponds directly to the Firebase Authentication UID.
+     * 
+     * Key Security Decisions:
+     * 1. Path-Based Authorization: We rely on the userId present in the document path 
+     *    to determine ownership, which is highly efficient and avoids additional database lookups.
+     * 2. Relational Integrity: We enforce that documents created within a user's path 
+     *    must contain an internal field (like 'userId' or 'id') that matches that path.
+     * 3. Immutability: Critical ownership fields (userId) are made immutable after 
+     *    creation to prevent data from being "transferred" between users.
+     * 4. Prototyping Flexibility: While authorization is strictly enforced, the 
+     *    internal structure of content fields is not validated to allow for rapid 
+     *    frontend iteration.
+     * 
+     * Denormalization for Authorization:
+     * To support efficient list operations and atomic security checks, the 'userId' 
+     * is denormalized into every subcollection document.
+     */
+
+    // --- Helper Functions ---
+
+    /** @description Checks if the request is made by an authenticated user. */
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    /** @description Checks if the authenticated user's UID matches the provided userId. */
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    /** @description Combines ownership check with a check that the document exists. Used for updates and deletes. */
+    function isExistingOwner(userId) {
+      return resource != null && isOwner(userId);
+    }
+
+    // --- Collection Rules ---
+
+    /**
+     * @description Rules for User Profiles. Allows users to manage their own profile.
+     * @path /users/{userId}
+     * @allow (get) If the authenticated user's UID matches {userId}.
+     * @deny (list) Prevent broad listing of all user profiles in the system.
+     * @principle Ownership: Only the user can access or modify their own profile data.
+     */
+    match /users/{userId} {
+      allow get: if isOwner(userId);
+      allow list: if isOwner(userId);
+      
+      // On create, ensure the user can only create their own profile and sets the ID correctly.
+      allow create: if isOwner(userId) && request.resource.data.id == userId;
+      
+      // On update, ensure the user owns the profile and cannot change their internal ID.
+      allow update: if isExistingOwner(userId) && request.resource.data.id == resource.data.id;
+      
+      allow delete: if isExistingOwner(userId);
+
+      /**
+       * @description Rules for Academic Tasks. Managed as a subcollection of the User.
+       * @path /users/{userId}/academicTasks/{academicTaskId}
+       * @allow (create) If the user is authenticated and the task's userId field matches their UID.
+       * @deny (update) If the user attempts to change the 'userId' field to another user.
+       * @principle Path-to-Data Consistency: Enforces that data internal to the doc matches the security path.
+       */
+      match /academicTasks/{academicTaskId} {
+        allow get, list: if isOwner(userId);
+        
+        // Ensure the internal userId field matches the path and the authenticated user.
+        allow create: if isOwner(userId) && request.resource.data.userId == userId;
+        
+        // Ensure ownership and prevent the task from being reassigned to a different user.
+        allow update: if isExistingOwner(userId) && request.resource.data.userId == resource.data.userId;
+        
+        allow delete: if isExistingOwner(userId);
+      }
+
+      /**
+       * @description Rules for Athletic Training Sessions. Managed as a subcollection of the User.
+       * @path /users/{userId}/athleticTrainingSessions/{athleticTrainingSessionId}
+       * @allow (list) If the authenticated user is the owner of the parent user path.
+       * @deny (delete) If the training session document does not exist or the user is not the owner.
+       * @principle QAPs (Query as Authorization Policies): List operations are implicitly filtered by the path.
+       */
+      match /athleticTrainingSessions/{athleticTrainingSessionId} {
+        allow get, list: if isOwner(userId);
+        
+        // Enforce relational integrity: internal userId must match the path owner.
+        allow create: if isOwner(userId) && request.resource.data.userId == userId;
+        
+        // Enforce ownership and immutability of the owner reference.
+        allow update: if isExistingOwner(userId) && request.resource.data.userId == resource.data.userId;
+        
+        allow delete: if isExistingOwner(userId);
+      }
+    }
+
+  }
+}
