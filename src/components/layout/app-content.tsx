@@ -21,10 +21,7 @@ export function AppContent({ children }: { children: ReactNode }) {
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    // Flag to handle hydration issues
     setMounted(true);
-    
-    // Sync theme with local storage and document class
     const savedTheme = localStorage.getItem('stride-theme') as 'light' | 'dark' | null;
     const initialTheme = savedTheme || 'dark';
     setTheme(initialTheme);
@@ -43,7 +40,6 @@ export function AppContent({ children }: { children: ReactNode }) {
     setIsLoggingIn(true);
 
     const provider = new GoogleAuthProvider();
-    // Force account selection to resolve common popup issues in hosted environments
     provider.setCustomParameters({ prompt: 'select_account' });
     
     try {
@@ -87,8 +83,6 @@ export function AppContent({ children }: { children: ReactNode }) {
     }
   };
 
-  // Prevent hydration mismatch: the server always renders the loading state
-  // and the client will match it until the mounted effect runs.
   if (!mounted || isUserLoading) {
     return (
       <div className="flex flex-col items-center justify-center min-h-screen bg-background">
@@ -100,55 +94,85 @@ export function AppContent({ children }: { children: ReactNode }) {
   if (!user) {
     return (
       <div className="min-h-screen bg-background relative overflow-hidden flex flex-col items-center justify-center p-6 text-center">
+        {/* Decorative background elements */}
         <div className="absolute inset-0 hero-gradient pointer-events-none opacity-50" />
+        <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-primary/5 blur-[120px] rounded-full" />
+        <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-accent/5 blur-[120px] rounded-full" />
         
         <div className="max-w-4xl w-full space-y-12 relative z-10 animate-slow-fade">
+          {/* Logo Brand Mark */}
           <div className="flex justify-center mb-8">
-            <div className="bg-primary/10 p-4 rounded-3xl shadow-2xl shadow-primary/20">
+            <div className="bg-primary/10 p-4 rounded-3xl shadow-2xl shadow-primary/20 backdrop-blur-md border border-primary/20">
               <Zap className="h-10 w-10 text-primary" />
             </div>
           </div>
 
+          {/* Meaningful Hero Section */}
           <div className="space-y-6">
-            <h1 className="text-5xl md:text-8xl font-black tracking-tighter text-foreground leading-[0.9]">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-muted border border-border text-[10px] font-bold tracking-[0.2em] text-muted-foreground uppercase mb-4">
+              <ShieldCheck className="h-3 w-3 text-accent" /> Secure Athlete Access
+            </div>
+            <h1 className="text-5xl md:text-8xl font-black tracking-tighter text-foreground leading-[0.9] text-center">
               EXCELLENCE IN <span className="text-primary italic">MOTION.</span>
             </h1>
             <p className="text-lg md:text-2xl text-muted-foreground max-w-2xl mx-auto font-medium leading-relaxed tracking-tight">
-              The high-performance command center for elite student-athletes. Synchronize your course load and training cycles.
+              The high-performance command center for elite student-athletes. Synchronize your course load and training cycles with tactical precision.
             </p>
           </div>
 
+          {/* Tactical Login Section */}
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center pt-8">
             <Button 
               size="lg" 
               onClick={handleLogin}
               disabled={isLoggingIn}
-              className="h-16 px-10 rounded-full bg-primary text-primary-foreground font-black text-xl hover:scale-105 transition-all shadow-2xl shadow-primary/30"
+              className="h-16 px-10 rounded-full bg-primary text-primary-foreground font-black text-xl hover:scale-105 transition-all shadow-2xl shadow-primary/30 group"
             >
               {isLoggingIn ? <Loader2 className="mr-3 h-6 w-6 animate-spin" /> : <LogIn className="mr-3 h-6 w-6" />}
               INITIALIZE NEURAL LINK
+              <ArrowRight className="ml-2 h-5 w-5 opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all" />
             </Button>
           </div>
 
+          {/* Pillars of Performance Grid */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 pt-20">
             {[
-              { icon: GraduationCap, title: "ACADEMIC EDGE", desc: "Master your complex course load with tactical precision." },
-              { icon: Trophy, title: "ATHLETIC PEAK", desc: "Optimize your high-intensity training & recovery cycles." },
-              { icon: Sparkles, title: "NEURAL SYNC", desc: "AI-driven scheduling calibrated for peak human performance." }
+              { 
+                icon: GraduationCap, 
+                title: "ACADEMIC EDGE", 
+                desc: "Master your complex course load. Track assignments, projects, and study sessions in sync with your athletic calendar." 
+              },
+              { 
+                icon: Trophy, 
+                title: "ATHLETIC PEAK", 
+                desc: "Optimize your high-intensity training. Log sessions, monitor recovery, and never miss a practice or match." 
+              },
+              { 
+                icon: Sparkles, 
+                title: "NEURAL SYNC", 
+                desc: "AI-driven scheduling calibrated for peak human performance. Balance your duality as a student and an athlete." 
+              }
             ].map((feature, i) => (
-              <div key={i} className="p-8 rounded-[2rem] bg-card/40 backdrop-blur-xl border border-border/50 text-left space-y-4 hover:border-primary/50 transition-all group">
-                <div className="p-3 rounded-2xl bg-primary/5 w-fit group-hover:bg-primary/10 transition-colors">
+              <div key={i} className="p-8 rounded-[2.5rem] bg-card/30 backdrop-blur-2xl border border-white/5 text-left space-y-4 hover:border-primary/40 transition-all group relative overflow-hidden">
+                <div className="absolute top-0 right-0 w-32 h-32 bg-primary/5 blur-3xl -mr-16 -mt-16 group-hover:bg-primary/10 transition-colors" />
+                <div className="p-4 rounded-2xl bg-primary/5 w-fit group-hover:bg-primary/10 transition-colors border border-primary/10">
                   <feature.icon className="h-6 w-6 text-primary" />
                 </div>
-                <h3 className="font-black text-lg tracking-tight uppercase italic text-foreground">{feature.title}</h3>
+                <h3 className="font-black text-xl tracking-tight uppercase italic text-foreground">{feature.title}</h3>
                 <p className="text-sm text-muted-foreground leading-relaxed font-medium">{feature.desc}</p>
               </div>
             ))}
           </div>
         </div>
 
-        <footer className="absolute bottom-8 text-[10px] font-black uppercase tracking-[0.4em] text-muted-foreground opacity-30">
-          STRIDESYNC v4.0 • AUTHORIZED PERSONNEL ONLY
+        {/* Tactical Footer */}
+        <footer className="absolute bottom-8 w-full px-6 flex flex-col md:flex-row items-center justify-between text-[10px] font-black uppercase tracking-[0.4em] text-muted-foreground/40 max-w-7xl mx-auto">
+          <div className="mb-4 md:mb-0">STRIDESYNC v4.0 • AUTHORIZED PERSONNEL ONLY</div>
+          <div className="flex gap-8">
+            <span>DATA_SECURE</span>
+            <span>ENCRYPTED_LINK</span>
+            <span>SYSTEMS_STABLE</span>
+          </div>
         </footer>
       </div>
     );
