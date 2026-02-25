@@ -5,7 +5,7 @@ import { SidebarInset, SidebarTrigger } from '@/components/ui/sidebar';
 import { AppSidebar } from '@/components/layout/app-sidebar';
 import { useUser, useAuth, useFirestore } from '@/firebase';
 import { Button } from '@/components/ui/button';
-import { Zap, LogIn, Sparkles, Trophy, GraduationCap, ShieldCheck, ArrowRight } from 'lucide-react';
+import { Zap, Sparkles, Trophy, GraduationCap, ShieldCheck, ArrowRight, Sun, Moon } from 'lucide-react';
 import { GoogleAuthProvider, signInWithPopup } from 'firebase/auth';
 import { doc, getDoc, serverTimestamp } from 'firebase/firestore';
 import { setDocumentNonBlocking } from '@/firebase/non-blocking-updates';
@@ -22,10 +22,7 @@ export function AppContent({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     setMounted(true);
-    // 1. Check local storage
     const savedTheme = localStorage.getItem('stride-theme') as 'light' | 'dark' | null;
-    
-    // 2. Fallback to system preference
     if (savedTheme) {
       setTheme(savedTheme);
       document.documentElement.classList.toggle('dark', savedTheme === 'dark');
@@ -74,61 +71,66 @@ export function AppContent({ children }: { children: ReactNode }) {
         description: `Successfully signed in as ${authUser.displayName}`,
       });
     } catch (error: any) {
-      if (error.code === 'auth/popup-closed-by-user') {
-        toast({
-          title: "Connection Interrupted",
-          description: "Sign-in popup closed. Ensure popups are allowed for this domain.",
-          variant: "destructive"
-        });
-      } else {
-        toast({
-          variant: "destructive",
-          title: "Neural Link Error",
-          description: error.message || "Authentication failed. Please check your connection.",
-        });
-      }
+      toast({
+        variant: "destructive",
+        title: "Neural Link Error",
+        description: error.message || "Authentication failed.",
+      });
     } finally {
       setIsLoggingIn(false);
     }
   };
 
-  // Skip loading visuals for a seamless experience
   if (!mounted) return null;
 
   if (!user && !isUserLoading) {
     return (
-      <div className="min-h-screen bg-background relative flex flex-col items-center overflow-x-hidden">
-        {/* Decorative background elements */}
-        <div className="absolute inset-0 hero-gradient pointer-events-none opacity-40" />
+      <div className="h-screen w-full bg-background relative flex flex-col items-center overflow-hidden">
+        {/* Decorative background element */}
+        <div className="absolute inset-0 hero-gradient pointer-events-none opacity-40 z-0" />
         
-        <div className="max-w-7xl w-full flex-1 flex flex-col items-center justify-center px-6 py-12 md:py-20 text-center z-10 animate-in fade-in duration-700">
-          {/* Logo Brand Mark */}
-          <div className="mb-8">
-            <div className="bg-primary/10 p-4 rounded-[1.5rem] shadow-xl shadow-primary/10 backdrop-blur-md border border-primary/20 inline-block">
-              <Zap className="h-10 w-10 text-primary" />
+        {/* Top Right Actions */}
+        <div className="absolute top-6 right-6 z-30">
+          <Button 
+            variant="ghost" 
+            size="icon" 
+            onClick={toggleTheme}
+            className="rounded-full bg-card/30 backdrop-blur-md border border-border/50 hover:bg-card/50"
+          >
+            {theme === 'dark' ? <Sun className="h-5 w-5 text-amber-500" /> : <Moon className="h-5 w-5 text-primary" />}
+          </Button>
+        </div>
+
+        {/* Cinematic Max Width Container */}
+        <div className="flex-1 w-full max-w-7xl px-6 flex flex-col items-center justify-center gap-6 md:gap-8 z-10 animate-in fade-in duration-700">
+          
+          {/* Logo & Status Badge */}
+          <div className="flex flex-col items-center gap-3">
+            <div className="bg-primary/10 p-3 rounded-[1.25rem] shadow-xl shadow-primary/10 backdrop-blur-md border border-primary/20">
+              <Zap className="h-8 w-8 text-primary" />
+            </div>
+            <div className="inline-flex items-center gap-2 px-3 py-0.5 rounded-full bg-muted/50 border border-border text-[9px] font-black tracking-[0.3em] text-muted-foreground uppercase">
+              <ShieldCheck className="h-2.5 w-2.5 text-accent" /> Secure Athlete Link
             </div>
           </div>
 
-          {/* Hero Section */}
-          <div className="space-y-6 max-w-5xl mb-12">
-            <div className="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-muted/50 border border-border text-[10px] font-black tracking-[0.3em] text-muted-foreground uppercase">
-              <ShieldCheck className="h-3 w-3 text-accent" /> Secure Athlete Access
-            </div>
-            <h1 className="text-5xl md:text-8xl font-black tracking-tighter text-foreground leading-[0.9] text-center uppercase italic">
+          {/* Hero Content: Excellence in Motion */}
+          <div className="space-y-3 text-center">
+            <h1 className="text-4xl md:text-7xl font-black tracking-tighter text-foreground leading-[0.9] uppercase italic">
               EXCELLENCE IN <span className="text-primary not-italic">MOTION.</span>
             </h1>
-            <p className="text-lg md:text-2xl text-muted-foreground max-w-2xl mx-auto font-medium leading-tight tracking-tight">
-              Synchronize your academic load and training cycles with the ultimate command center for elite student-athletes.
+            <p className="text-sm md:text-xl text-muted-foreground max-w-2xl mx-auto font-medium leading-tight tracking-tight px-4 opacity-80">
+              The premium command center for elite student-athletes to synchronize course load and training cycles.
             </p>
           </div>
 
-          {/* Google Sign In Button */}
-          <div className="flex flex-col gap-4 justify-center items-center mb-16">
+          {/* Branded Google Sign In */}
+          <div className="flex flex-col items-center gap-4">
             <Button 
               size="lg" 
               onClick={handleLogin}
               disabled={isLoggingIn}
-              className="h-16 px-10 rounded-full bg-white text-gray-700 font-black text-xl hover:scale-105 transition-all shadow-2xl shadow-black/5 border border-gray-200 group relative overflow-hidden dark:bg-zinc-900 dark:text-zinc-100 dark:border-zinc-800"
+              className="h-16 px-10 rounded-full bg-white text-gray-700 font-black text-lg hover:scale-105 transition-all shadow-2xl shadow-black/5 border border-gray-200 group relative overflow-hidden dark:bg-zinc-900 dark:text-zinc-100 dark:border-zinc-800"
             >
               <svg className="mr-3 h-6 w-6" viewBox="0 0 24 24">
                 <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
@@ -139,63 +141,47 @@ export function AppContent({ children }: { children: ReactNode }) {
               SIGN IN WITH GOOGLE
               <ArrowRight className="ml-3 h-5 w-5 opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all" />
             </Button>
-            <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest opacity-60">Initialize Neural Link to synchronize profile</p>
+            <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest opacity-50">Initialize neural profile synchronization</p>
           </div>
 
-          {/* Feature Pillars */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 w-full max-w-6xl mb-12">
+          {/* Compact Feature Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 w-full max-w-5xl">
             {[
-              { 
-                icon: GraduationCap, 
-                title: "ACADEMIC EDGE", 
-                desc: "Master your complex course load. Track assignments in sync with your athletic calendar." 
-              },
-              { 
-                icon: Trophy, 
-                title: "ATHLETIC PEAK", 
-                desc: "Optimize high-intensity training. Log sessions and monitor recovery cycles." 
-              },
-              { 
-                icon: Sparkles, 
-                title: "NEURAL SYNC", 
-                desc: "AI-driven scheduling calibrated for peak performance. Balance your duality." 
-              }
+              { icon: GraduationCap, title: "ACADEMIC EDGE", desc: "Sync your course load." },
+              { icon: Trophy, title: "ATHLETIC PEAK", desc: "Optimize your training." },
+              { icon: Sparkles, title: "NEURAL SYNC", desc: "AI-driven scheduling." }
             ].map((feature, i) => (
-              <div key={i} className="p-8 rounded-[2rem] bg-card/30 backdrop-blur-2xl border border-white/5 text-left space-y-4 hover:border-primary/30 transition-all group relative overflow-hidden">
-                <div className="p-3.5 rounded-2xl bg-primary/5 w-fit border border-primary/10">
-                  <feature.icon className="h-6 w-6 text-primary" />
+              <div key={i} className="p-4 rounded-2xl bg-card/30 backdrop-blur-2xl border border-white/5 flex items-center gap-4 hover:border-primary/30 transition-all group">
+                <div className="p-3 rounded-xl bg-primary/5 border border-primary/10 shrink-0">
+                  <feature.icon className="h-5 w-5 text-primary" />
                 </div>
-                <h3 className="font-black text-xl tracking-tight uppercase italic text-foreground">{feature.title}</h3>
-                <p className="text-xs text-muted-foreground leading-relaxed font-medium">{feature.desc}</p>
+                <div className="min-w-0">
+                  <h3 className="font-black text-sm tracking-tight uppercase italic text-foreground">{feature.title}</h3>
+                  <p className="text-[10px] text-muted-foreground font-medium leading-tight truncate">{feature.desc}</p>
+                </div>
               </div>
             ))}
           </div>
         </div>
 
-        {/* Tactical Footer */}
-        <footer className="w-full px-6 py-8 border-t border-border/20 bg-background/50 backdrop-blur-md">
-          <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
-            <div className="flex flex-col items-center md:items-start gap-1">
-              <span className="text-[9px] font-black uppercase tracking-[0.4em] text-muted-foreground/50 mb-0.5">Architect & Lead Developer</span>
-              <div className="flex items-center gap-3">
-                <div className="h-px w-10 bg-primary/30" />
-                <span className="text-base font-black uppercase tracking-tight text-foreground italic">
-                  Emmanuel Coffie
-                </span>
-              </div>
+        {/* Tactical Unified Footer */}
+        <footer className="w-full px-8 py-5 border-t border-border/20 bg-background/50 backdrop-blur-md z-20">
+          <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-5">
+            <div className="flex items-center gap-4">
+              <span className="text-[9px] font-black uppercase tracking-[0.4em] text-muted-foreground/40">ARCHITECT</span>
+              <div className="h-px w-8 bg-primary/20" />
+              <span className="text-sm font-black uppercase tracking-tight text-foreground italic">Emmanuel Coffie</span>
             </div>
             
-            <div className="flex flex-wrap justify-center gap-x-8 gap-y-2">
-              {[
-                { label: 'STRIDESYNC v4.5', color: 'bg-primary' },
-                { label: 'NEURAL_SECURE', color: 'bg-accent' },
-                { label: 'SYSTEM_OPTIMAL', color: 'bg-emerald-500' }
-              ].map((status, i) => (
-                <div key={i} className="flex items-center gap-2">
-                  <div className={`h-1.5 w-1.5 rounded-full ${status.color} ${i === 0 ? 'animate-pulse' : ''}`} />
-                  <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground/60">{status.label}</span>
-                </div>
-              ))}
+            <div className="flex items-center gap-6">
+              <div className="flex items-center gap-2">
+                <div className="h-1.5 w-1.5 rounded-full bg-primary animate-pulse" />
+                <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-muted-foreground/60">STRIDESYNC v4.5</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <div className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-muted-foreground/60">SYSTEM_OPTIMAL</span>
+              </div>
             </div>
           </div>
         </footer>
@@ -203,7 +189,7 @@ export function AppContent({ children }: { children: ReactNode }) {
     );
   }
 
-  // If loading or user authenticated, show the app layout (or a blank state if loading)
+  // Silent initialization logic - no loading state icons
   if (isUserLoading) return null;
 
   return (
