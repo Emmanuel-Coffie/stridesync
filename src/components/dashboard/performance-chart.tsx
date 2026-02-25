@@ -1,3 +1,4 @@
+
 "use client"
 
 import { Bar, BarChart, CartesianGrid, XAxis, YAxis } from "recharts"
@@ -23,32 +24,46 @@ export function PerformanceChart() {
   const { data: tasks } = useCollection(academicQuery);
   const { data: sessions } = useCollection(trainingQuery);
 
-  const chartData = [
-    { day: "Mon", academic: (tasks?.length || 0) * 0.4, training: (sessions?.length || 0) * 0.3 },
-    { day: "Tue", academic: (tasks?.length || 0) * 0.3, training: (sessions?.length || 0) * 0.5 },
-    { day: "Wed", academic: (tasks?.length || 0) * 0.6, training: (sessions?.length || 0) * 0.2 },
-    { day: "Thu", academic: (tasks?.length || 0) * 0.2, training: (sessions?.length || 0) * 0.7 },
-    { day: "Fri", academic: (tasks?.length || 0) * 0.5, training: (sessions?.length || 0) * 0.4 },
-    { day: "Sat", academic: (tasks?.length || 0) * 0.1, training: (sessions?.length || 0) * 0.9 },
-    { day: "Sun", academic: (tasks?.length || 0) * 0.1, training: (sessions?.length || 0) * 0.6 },
-  ]
+  // Group data by day of the week
+  const days = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  
+  const rawData = days.map((day, index) => {
+    const dayTasks = (tasks || []).filter(t => {
+      const d = new Date(t.dueDate);
+      return d.getDay() === index;
+    }).length;
+    
+    const daySessions = (sessions || []).filter(s => {
+      const d = new Date(s.startTime);
+      return d.getDay() === index;
+    }).length;
+
+    return { 
+      day, 
+      academic: dayTasks || 0.1, // Small base for visual consistency if empty
+      training: daySessions || 0.1 
+    };
+  });
+
+  // Reorder to start from Monday
+  const chartData = [...rawData.slice(1), rawData[0]];
 
   const chartConfig = {
     academic: {
-      label: "Academic Vectors",
+      label: "Academic Load",
       color: "hsl(var(--primary))",
     },
     training: {
-      label: "Athletic Vectors",
+      label: "Training Load",
       color: "hsl(var(--accent))",
     },
   } satisfies ChartConfig
 
   return (
-    <Card className="futuristic-card border-none">
+    <Card className="premium-card overflow-hidden">
       <CardHeader>
-        <CardTitle className="text-xl font-black italic text-foreground tracking-tight">VECTOR_DISTRIBUTION</CardTitle>
-        <CardDescription className="text-xs font-mono uppercase tracking-widest text-muted-foreground">Weekly System Load Analysis</CardDescription>
+        <CardTitle className="text-xl font-black italic text-foreground tracking-tight uppercase">Performance Vectors</CardTitle>
+        <CardDescription className="text-xs font-medium uppercase tracking-widest text-muted-foreground">Weekly Activity Distribution</CardDescription>
       </CardHeader>
       <CardContent>
         <ChartContainer config={chartConfig} className="h-[300px] w-full">
@@ -59,7 +74,7 @@ export function PerformanceChart() {
               tickLine={false}
               tickMargin={10}
               axisLine={false}
-              tick={{ fill: 'hsla(var(--foreground), 0.4)', fontSize: 10, fontWeight: 'bold' }}
+              tick={{ fill: 'hsla(var(--foreground), 0.4)', fontSize: 10, fontWeight: '800' }}
             />
             <YAxis hide />
             <ChartTooltip content={<ChartTooltipContent hideLabel className="bg-card/95 backdrop-blur-xl border-border" />} />
@@ -67,15 +82,15 @@ export function PerformanceChart() {
               dataKey="academic"
               fill="var(--color-academic)"
               radius={[4, 4, 0, 0]}
-              barSize={16}
-              className="opacity-80 hover:opacity-100 transition-opacity"
+              barSize={24}
+              className="opacity-90 hover:opacity-100 transition-opacity"
             />
             <Bar
               dataKey="training"
               fill="var(--color-training)"
               radius={[4, 4, 0, 0]}
-              barSize={16}
-              className="opacity-80 hover:opacity-100 transition-opacity"
+              barSize={24}
+              className="opacity-90 hover:opacity-100 transition-opacity"
             />
           </BarChart>
         </ChartContainer>

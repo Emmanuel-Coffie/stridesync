@@ -1,3 +1,4 @@
+
 "use client"
 
 import { DashboardStats } from "@/components/dashboard/stats-cards";
@@ -36,102 +37,110 @@ export default function Home() {
   const { data: trainingSessions } = useCollection(trainingSessionsQuery);
 
   return (
-    <div className="space-y-10 max-w-5xl mx-auto">
-      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-        <div className="space-y-2">
-          <Badge variant="secondary" className="bg-primary/10 text-primary border-none font-bold px-3 py-1">
-            Athlete Command
+    <div className="space-y-12 max-w-6xl mx-auto animate-in fade-in duration-1000">
+      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+        <div className="space-y-3">
+          <Badge variant="outline" className="text-primary border-primary/20 font-bold px-4 py-1 uppercase tracking-widest text-[10px]">
+            Elite Command Center
           </Badge>
-          <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight text-foreground">
+          <h1 className="text-4xl md:text-6xl font-black tracking-tighter text-foreground leading-[0.9]">
             Welcome, {user?.displayName?.split(' ')[0] || 'Athlete'}.
           </h1>
-          <p className="text-muted-foreground font-medium text-lg">
-            Your performance profile is synchronized and ready for analysis.
+          <p className="text-muted-foreground font-medium text-lg md:text-xl max-w-xl">
+            Your performance profile is synchronized and calibrated for peak operation.
           </p>
         </div>
-        <div className="flex gap-3">
-          <Button variant="outline" className="rounded-full px-6 h-12 font-bold" asChild>
-            <Link href="/calendar">View Schedule</Link>
+        <div className="flex gap-4">
+          <Button variant="outline" className="rounded-full px-8 h-14 font-bold border-2 hover:bg-muted" asChild>
+            <Link href="/calendar">Schedule</Link>
           </Button>
-          <Button className="rounded-full px-6 h-12 font-bold shadow-lg shadow-primary/20" asChild>
-            <Link href="/optimize">Smart Optimize</Link>
+          <Button className="rounded-full px-8 h-14 font-bold shadow-xl shadow-primary/20 bg-primary hover:bg-primary/90" asChild>
+            <Link href="/optimize">Optimize</Link>
           </Button>
         </div>
       </div>
 
       <DashboardStats />
 
-      <div className="grid gap-8 lg:grid-cols-12">
-        <div className="lg:col-span-7 space-y-8">
+      <div className="grid gap-10 lg:grid-cols-12">
+        <div className="lg:col-span-7 space-y-10">
           <PerformanceChart />
           
-          <Card className="premium-card overflow-hidden">
-            <CardHeader className="bg-primary/5 border-b py-4">
+          <Card className="premium-card overflow-hidden bg-gradient-to-br from-card to-primary/5">
+            <CardHeader className="py-6 border-b border-border/50">
               <div className="flex items-center gap-3">
-                <Sparkles className="h-5 w-5 text-primary" />
-                <CardTitle className="text-lg font-bold">Neural Insight</CardTitle>
+                <Sparkles className="h-6 w-6 text-primary" />
+                <CardTitle className="text-xl font-bold italic uppercase tracking-tight">Neural Insight</CardTitle>
               </div>
             </CardHeader>
-            <CardContent className="p-6">
-              <p className="text-lg leading-relaxed text-foreground/80 font-medium italic">
-                "Your cognitive load peaks in the next 4 hours. Prioritize your <span className="text-primary font-bold">Physics Labs</span> now before your high-intensity training window at 4:00 PM."
+            <CardContent className="p-8">
+              <p className="text-xl leading-relaxed text-foreground/90 font-medium italic">
+                {academicTasks && academicTasks.length > 0 ? (
+                  <>
+                    "Your cognitive load is centered on <span className="text-primary font-bold">{academicTasks[0].title}</span>. Data suggests addressing this before your next high-intensity training phase."
+                  </>
+                ) : (
+                  <>
+                    "Neural systems are stable. Use this low-load window to initialize upcoming academic objectives for the current cycle."
+                  </>
+                )}
               </p>
-              <Button variant="link" className="px-0 mt-4 text-primary font-bold group" asChild>
+              <Button variant="link" className="px-0 mt-6 text-primary font-bold group text-lg" asChild>
                 <Link href="/optimize">
-                  Optimize Workflow <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+                  Optimize Command Stream <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-2" />
                 </Link>
               </Button>
             </CardContent>
           </Card>
         </div>
 
-        <div className="lg:col-span-5 space-y-6">
-          <Card className="premium-card">
-            <CardHeader className="flex flex-row items-center justify-between pb-2">
+        <div className="lg:col-span-5 space-y-8">
+          <Card className="premium-card border-none shadow-2xl">
+            <CardHeader className="flex flex-row items-center justify-between pb-4 border-b border-border/50">
               <div className="space-y-1">
-                <CardTitle className="text-xl font-bold">Upcoming Agenda</CardTitle>
-                <CardDescription>Next 48 hours</CardDescription>
+                <CardTitle className="text-2xl font-black italic uppercase tracking-tight">Agenda</CardTitle>
+                <CardDescription className="font-medium text-[10px] uppercase tracking-widest">Temporal Stream / 48H</CardDescription>
               </div>
-              <Target className="h-5 w-5 text-primary opacity-50" />
+              <Target className="h-6 w-6 text-primary opacity-30" />
             </CardHeader>
-            <CardContent className="space-y-4">
+            <CardContent className="space-y-6 pt-8">
               {academicTasks?.map((task) => (
-                <div key={task.id} className="flex items-center justify-between p-4 rounded-xl border bg-muted/30 group hover:border-primary/30 transition-colors">
-                  <div className="flex items-center gap-4 overflow-hidden">
-                    <div className="p-2.5 rounded-lg bg-blue-500/10 text-blue-500">
-                      <GraduationCap className="h-5 w-5" />
+                <div key={task.id} className="flex items-center justify-between p-5 rounded-[1.5rem] border bg-muted/20 group hover:border-primary/40 transition-all">
+                  <div className="flex items-center gap-5 overflow-hidden">
+                    <div className="p-3.5 rounded-2xl bg-primary/10 text-primary">
+                      <GraduationCap className="h-6 w-6" />
                     </div>
                     <div className="min-w-0">
-                      <p className="font-bold truncate text-sm">{task.title}</p>
-                      <p className="text-[10px] font-medium text-muted-foreground uppercase tracking-wider">{task.dueDate}</p>
+                      <p className="font-black italic text-base truncate uppercase tracking-tight">{task.title}</p>
+                      <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest mt-1">{task.dueDate}</p>
                     </div>
                   </div>
-                  <Badge variant="outline" className="text-[9px] font-bold uppercase tracking-tighter">Acad</Badge>
+                  <Badge variant="outline" className="text-[9px] font-bold uppercase tracking-widest border-primary/20 text-primary px-3">Acad</Badge>
                 </div>
               ))}
               {trainingSessions?.map((session) => (
-                <div key={session.id} className="flex items-center justify-between p-4 rounded-xl border bg-muted/30 group hover:border-accent/30 transition-colors">
-                  <div className="flex items-center gap-4 overflow-hidden">
-                    <div className="p-2.5 rounded-lg bg-accent/10 text-accent">
-                      <Dumbbell className="h-5 w-5" />
+                <div key={session.id} className="flex items-center justify-between p-5 rounded-[1.5rem] border bg-muted/20 group hover:border-accent/40 transition-all">
+                  <div className="flex items-center gap-5 overflow-hidden">
+                    <div className="p-3.5 rounded-2xl bg-accent/10 text-accent">
+                      <Dumbbell className="h-6 w-6" />
                     </div>
                     <div className="min-w-0">
-                      <p className="font-bold truncate text-sm">{session.title}</p>
-                      <p className="text-[10px] font-medium text-muted-foreground uppercase tracking-wider">
+                      <p className="font-black italic text-base truncate uppercase tracking-tight">{session.title}</p>
+                      <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest mt-1">
                         {new Date(session.startTime).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                       </p>
                     </div>
                   </div>
-                  <Badge variant="outline" className="text-[9px] font-bold uppercase tracking-tighter">Athl</Badge>
+                  <Badge variant="outline" className="text-[9px] font-bold uppercase tracking-widest border-accent/20 text-accent px-3">Athl</Badge>
                 </div>
               ))}
               {(!academicTasks?.length && !trainingSessions?.length) && (
-                <div className="py-12 text-center text-muted-foreground font-medium italic">
-                  No active tasks found.
+                <div className="py-20 text-center text-muted-foreground font-medium italic opacity-60">
+                  No active vectors found in local stream.
                 </div>
               )}
-              <Button variant="ghost" className="w-full text-xs font-bold text-muted-foreground hover:text-primary mt-2" asChild>
-                <Link href="/calendar">See Full Calendar</Link>
+              <Button variant="ghost" className="w-full text-xs font-bold text-muted-foreground hover:text-primary mt-4 rounded-xl h-12 hover:bg-primary/5 uppercase tracking-widest" asChild>
+                <Link href="/calendar">Expand Temporal Stream</Link>
               </Button>
             </CardContent>
           </Card>

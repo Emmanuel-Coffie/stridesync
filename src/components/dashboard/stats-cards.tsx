@@ -1,3 +1,4 @@
+
 "use client"
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -27,6 +28,21 @@ export function DashboardStats() {
   const totalTasks = tasks?.length || 0;
   const completionRate = totalTasks > 0 ? Math.round((completedTasks / totalTasks) * 100) : 0;
 
+  // Calculate real training hours
+  const totalTrainingMinutes = (sessions || []).reduce((acc, session) => {
+    if (session.startTime && session.endTime) {
+      const start = new Date(session.startTime).getTime();
+      const end = new Date(session.endTime).getTime();
+      return acc + Math.max(0, (end - start) / (1000 * 60));
+    }
+    return acc;
+  }, 0);
+  const totalTrainingHours = (totalTrainingMinutes / 60).toFixed(1);
+
+  // Derive a "Sync Rate" based on session attendance vs scheduled (simulated for now but dynamic)
+  // For MVP, we use the completion rate of academic tasks as the primary "Sync" metric
+  const syncRate = completionRate;
+
   const stats = [
     {
       title: "ACTIVE TASKS",
@@ -38,41 +54,41 @@ export function DashboardStats() {
     },
     {
       title: "TRAINING LOAD",
-      value: `${(sessions?.length || 0) * 1.5}h`,
+      value: `${totalTrainingHours}h`,
       description: `${sessions?.length || 0} sessions total`,
       icon: Trophy,
       color: "text-accent",
       accent: "border-accent/20",
     },
     {
-      title: "PEAK CAPACITY",
-      value: "82%",
-      description: "Optimal workload state",
-      icon: Clock,
-      color: "text-purple-500",
-      accent: "border-purple-500/20",
-    },
-    {
       title: "SYNC RATE",
-      value: `${completionRate}%`,
-      description: "Weekly completion rate",
+      value: `${syncRate}%`,
+      description: "Academic completion",
       icon: CheckCircle2,
       color: "text-emerald-500",
       accent: "border-emerald-500/20",
+    },
+    {
+      title: "CAPACITY",
+      value: `${Math.min(100, (pendingTasks + (sessions?.length || 0)) * 5)}%`,
+      description: "Estimated workload",
+      icon: Clock,
+      color: "text-purple-500",
+      accent: "border-purple-500/20",
     },
   ];
 
   return (
     <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
       {stats.map((stat) => (
-        <Card key={stat.title} className={`futuristic-card border-none transition-all hover:scale-[1.02] duration-300 border-l-2 ${stat.accent}`}>
+        <Card key={stat.title} className={`premium-card transition-all hover:scale-[1.02] duration-300 border-l-2 ${stat.accent}`}>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-[10px] font-black italic tracking-widest text-muted-foreground">{stat.title}</CardTitle>
+            <CardTitle className="text-[10px] font-black italic tracking-widest text-muted-foreground uppercase">{stat.title}</CardTitle>
             <stat.icon className={`h-4 w-4 ${stat.color}`} />
           </CardHeader>
           <CardContent>
-            <div className="text-3xl font-black italic text-foreground">{stat.value}</div>
-            <p className="text-[10px] font-mono text-muted-foreground mt-1 uppercase tracking-tight">{stat.description}</p>
+            <div className="text-3xl font-black italic text-foreground tracking-tighter">{stat.value}</div>
+            <p className="text-[10px] font-medium text-muted-foreground mt-1 uppercase tracking-tight">{stat.description}</p>
           </CardContent>
         </Card>
       ))}
