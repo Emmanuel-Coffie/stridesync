@@ -1,56 +1,79 @@
 
+"use client"
+
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { BookOpen, Trophy, Clock, CheckCircle2 } from "lucide-react";
+import { useUser, useFirestore, useCollection, useMemoFirebase } from "@/firebase";
+import { collection, query, where } from "firebase/firestore";
 
 export function DashboardStats() {
+  const { user } = useUser();
+  const db = useFirestore();
+
+  const academicTasksQuery = useMemoFirebase(() => {
+    if (!db || !user) return null;
+    return query(collection(db, 'users', user.uid, 'academicTasks'));
+  }, [db, user]);
+
+  const trainingSessionsQuery = useMemoFirebase(() => {
+    if (!db || !user) return null;
+    return query(collection(db, 'users', user.uid, 'athleticTrainingSessions'));
+  }, [db, user]);
+
+  const { data: tasks } = useCollection(academicTasksQuery);
+  const { data: sessions } = useCollection(trainingSessionsQuery);
+
+  const completedTasks = tasks?.filter(t => t.status === 'completed').length || 0;
+  const pendingTasks = tasks?.filter(t => t.status !== 'completed').length || 0;
+  const totalTasks = tasks?.length || 0;
+  const completionRate = totalTasks > 0 ? Math.round((completedTasks / totalTasks) * 100) : 0;
+
   const stats = [
     {
-      title: "Academic Tasks",
-      value: "12",
-      description: "4 due this week",
+      title: "ACTIVE TASKS",
+      value: pendingTasks.toString(),
+      description: `${totalTasks} total logged`,
       icon: BookOpen,
-      color: "text-blue-600",
-      bg: "bg-blue-50",
+      color: "text-blue-400",
+      accent: "border-blue-500/20",
     },
     {
-      title: "Training Log",
-      value: "85%",
-      description: "+5% from last month",
+      title: "TRAINING LOAD",
+      value: `${(sessions?.length || 0) * 1.5}h`,
+      description: `${sessions?.length || 0} sessions total`,
       icon: Trophy,
       color: "text-accent",
-      bg: "bg-cyan-50",
+      accent: "border-accent/20",
     },
     {
-      title: "Active Hours",
-      value: "14h",
-      description: "Avg. study + train / day",
+      title: "PEAK CAPACITY",
+      value: "82%",
+      description: "Optimal workload state",
       icon: Clock,
-      color: "text-purple-600",
-      bg: "bg-purple-50",
+      color: "text-purple-400",
+      accent: "border-purple-500/20",
     },
     {
-      title: "Completion",
-      value: "92%",
-      description: "Weekly task rate",
+      title: "SYNC RATE",
+      value: `${completionRate}%`,
+      description: "Weekly completion rate",
       icon: CheckCircle2,
-      color: "text-emerald-600",
-      bg: "bg-emerald-50",
+      color: "text-emerald-400",
+      accent: "border-emerald-500/20",
     },
   ];
 
   return (
-    <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+    <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
       {stats.map((stat) => (
-        <Card key={stat.title} className="border-none shadow-sm transition-transform hover:scale-[1.02] duration-300">
+        <Card key={stat.title} className={`futuristic-card border-none transition-all hover:scale-[1.02] duration-300 border-l-2 ${stat.accent}`}>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">{stat.title}</CardTitle>
-            <div className={`${stat.bg} p-2 rounded-full`}>
-              <stat.icon className={`h-4 w-4 ${stat.color}`} />
-            </div>
+            <CardTitle className="text-[10px] font-black italic tracking-widest text-muted-foreground">{stat.title}</CardTitle>
+            <stat.icon className={`h-4 w-4 ${stat.color}`} />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">{stat.value}</div>
-            <p className="text-xs text-muted-foreground mt-1">{stat.description}</p>
+            <div className="text-3xl font-black italic text-white">{stat.value}</div>
+            <p className="text-[10px] font-mono text-muted-foreground mt-1 uppercase tracking-tight">{stat.description}</p>
           </CardContent>
         </Card>
       ))}

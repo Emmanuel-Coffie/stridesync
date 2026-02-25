@@ -8,100 +8,145 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { Badge } from "@/components/ui/badge"
 import { suggestSmartSchedule } from "@/ai/flows/suggest-smart-schedule"
 import { useToast } from "@/hooks/use-toast"
+import { useUser, useFirestore, useCollection, useMemoFirebase } from "@/firebase"
+import { collection, query, orderBy } from "firebase/firestore"
 
 export default function SmartOptimizer() {
-  const [isLoading, setIsLoading] = useState(false)
+  const { user } = useUser()
+  const db = useFirestore()
+  const [isOptimizing, setIsOptimizing] = useState(false)
   const [suggestion, setSuggestion] = useState<any>(null)
   const { toast } = useToast()
 
+  const academicQuery = useMemoFirebase(() => {
+    if (!db || !user) return null;
+    return query(collection(db, 'users', user.uid, 'academicTasks'), orderBy('dueDate', 'asc'));
+  }, [db, user]);
+
+  const trainingQuery = useMemoFirebase(() => {
+    if (!db || !user) return null;
+    return query(collection(db, 'users', user.uid, 'athleticTrainingSessions'), orderBy('startTime', 'asc'));
+  }, [db, user]);
+
+  const { data: academicTasks } = useCollection(academicQuery);
+  const { data: trainingSessions } = useCollection(trainingQuery);
+
   const handleOptimize = async () => {
-    setIsLoading(true)
+    if (!user) {
+      toast({
+        title: "Auth Required",
+        description: "Please sign in to use the neural optimizer.",
+        variant: "destructive"
+      });
+      return;
+    }
+
+    setIsOptimizing(true);
     try {
-      // Mocking input data from current state (in a real app, this comes from a DB/State)
       const input = {
-        academicTasks: [
-          { description: "Macroeconomics Paper", deadline: "2024-06-15" },
-          { description: "Calculus Quiz", deadline: "2024-06-12" }
-        ],
-        trainingSessions: [
-          { description: "Elite Track Practice", duration: "1.5 hours" },
-          { description: "Strength Training", duration: "1 hour" }
-        ],
+        academicTasks: (academicTasks || []).map(t => ({
+          description: `${t.title} (${t.subject})`,
+          deadline: t.dueDate
+        })),
+        trainingSessions: (trainingSessions || []).map(s => ({
+          description: s.title,
+          duration: "90 minutes" // Defaulting duration for now
+        })),
         personalAvailability: [
-          { day: "Today", timeSlots: ["8:00 AM - 10:00 AM", "2:00 PM - 5:00 PM"] }
+          { day: "Today", timeSlots: ["8:00 AM - 10:00 AM", "2:00 PM - 5:00 PM", "7:00 PM - 9:00 PM"] }
         ],
         currentDate: new Date().toISOString().split('T')[0]
-      }
+      };
       
-      const result = await suggestSmartSchedule(input)
-      setSuggestion(result)
+      const result = await suggestSmartSchedule(input);
+      setSuggestion(result);
+      toast({
+        title: "Synchronization Complete",
+        description: "Neural pathways updated with optimal schedule.",
+      });
     } catch (error) {
       toast({
-        title: "Optimization Failed",
-        description: "We couldn't generate your schedule right now. Please try again.",
+        title: "Optimization Offline",
+        description: "Neural link failed. Please retry initialization.",
         variant: "destructive"
-      })
+      });
     } finally {
-      setIsLoading(false)
+      setIsOptimizing(false);
     }
+  }
+
+  if (!user) {
+    return (
+      <div className="flex flex-col items-center justify-center min-h-[60vh] text-center">
+        <Sparkles className="h-16 w-16 text-muted-foreground mb-4 opacity-20" />
+        <h2 className="text-2xl font-bold mb-2">Neural Link Required</h2>
+        <p className="text-muted-foreground">Sign in to access the Smart Schedule Optimizer.</p>
+      </div>
+    );
   }
 
   return (
     <div className="space-y-8 animate-in zoom-in-95 duration-500">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-headline font-bold text-primary flex items-center gap-3">
-            <Sparkles className="h-8 w-8 text-accent" />
-            Smart Schedule Optimizer
+          <h1 className="text-4xl font-black italic tracking-tighter text-white flex items-center gap-3">
+            <Sparkles className="h-10 w-10 text-accent" />
+            NEURAL <span className="text-accent">OPTIMIZER</span>
           </h1>
-          <p className="text-muted-foreground">Leverage AI to perfectly balance your academic and athletic load.</p>
+          <p className="text-muted-foreground font-mono text-[10px] uppercase tracking-[0.2em] mt-2">Neural-Sync v4.0 Active</p>
         </div>
       </div>
 
       <div className="grid gap-6 lg:grid-cols-5">
         <div className="lg:col-span-2 space-y-6">
-          <Card className="border-none shadow-sm">
+          <Card className="futuristic-card border-none">
             <CardHeader>
-              <CardTitle className="text-lg">Optimization Source</CardTitle>
-              <CardDescription>Items considered for your smart schedule</CardDescription>
+              <CardTitle className="text-xl font-bold italic">INPUT DATA NODES</CardTitle>
+              <CardDescription>Active tasks detected in your system</CardDescription>
             </CardHeader>
-            <CardContent className="space-y-4">
+            <CardContent className="space-y-6">
               <div className="space-y-2">
-                <h5 className="text-xs font-bold text-muted-foreground uppercase">Academic Deadlines</h5>
-                <div className="p-3 bg-blue-50 rounded-lg border border-blue-100 flex items-center justify-between">
-                  <span className="text-sm font-medium">Macroeconomics Paper</span>
-                  <Badge variant="outline" className="text-[10px]">Jun 15</Badge>
-                </div>
-                <div className="p-3 bg-blue-50 rounded-lg border border-blue-100 flex items-center justify-between">
-                  <span className="text-sm font-medium">Calculus Quiz</span>
-                  <Badge variant="outline" className="text-[10px]">Jun 12</Badge>
+                <h5 className="text-[10px] font-black text-accent uppercase tracking-widest">Academic Vectors</h5>
+                <div className="space-y-2">
+                  {academicTasks?.slice(0, 3).map((task) => (
+                    <div key={task.id} className="p-3 bg-white/5 rounded-xl border border-white/10 flex items-center justify-between">
+                      <span className="text-sm font-bold text-white truncate mr-2">{task.title}</span>
+                      <Badge variant="outline" className="text-[9px] font-mono border-white/20">{task.dueDate}</Badge>
+                    </div>
+                  ))}
+                  {(!academicTasks || academicTasks.length === 0) && (
+                    <p className="text-xs text-muted-foreground italic">No academic data points.</p>
+                  )}
                 </div>
               </div>
               
               <div className="space-y-2">
-                <h5 className="text-xs font-bold text-muted-foreground uppercase">Athletic Load</h5>
-                <div className="p-3 bg-cyan-50 rounded-lg border border-cyan-100 flex items-center justify-between">
-                  <span className="text-sm font-medium">Elite Track Practice</span>
-                  <Badge variant="outline" className="text-[10px]">1.5h</Badge>
-                </div>
-                <div className="p-3 bg-cyan-50 rounded-lg border border-cyan-100 flex items-center justify-between">
-                  <span className="text-sm font-medium">Strength Training</span>
-                  <Badge variant="outline" className="text-[10px]">1.0h</Badge>
+                <h5 className="text-[10px] font-black text-primary uppercase tracking-widest">Athletic Vectors</h5>
+                <div className="space-y-2">
+                  {trainingSessions?.slice(0, 3).map((session) => (
+                    <div key={session.id} className="p-3 bg-white/5 rounded-xl border border-white/10 flex items-center justify-between">
+                      <span className="text-sm font-bold text-white truncate mr-2">{session.title}</span>
+                      <Badge variant="outline" className="text-[9px] font-mono border-white/20">ACTIVE</Badge>
+                    </div>
+                  ))}
+                  {(!trainingSessions || trainingSessions.length === 0) && (
+                    <p className="text-xs text-muted-foreground italic">No athletic data points.</p>
+                  )}
                 </div>
               </div>
 
               <Button 
                 onClick={handleOptimize} 
-                className="w-full bg-primary hover:bg-primary/90 mt-4 h-11"
-                disabled={isLoading}
+                className="w-full bg-primary hover:bg-primary/90 text-white font-black h-14 rounded-2xl shadow-2xl shadow-primary/20 mt-4 italic"
+                disabled={isOptimizing}
               >
-                {isLoading ? (
+                {isOptimizing ? (
                   <>
-                    <Loader2 className="mr-2 h-4 w-4 animate-spin" /> Optimizing...
+                    <Loader2 className="mr-2 h-5 w-5 animate-spin" /> SYNCHRONIZING...
                   </>
                 ) : (
                   <>
-                    <Brain className="mr-2 h-4 w-4" /> Run Optimizer
+                    <Brain className="mr-2 h-5 w-5" /> INITIALIZE NEURAL SYNC
                   </>
                 )}
               </Button>
@@ -111,53 +156,52 @@ export default function SmartOptimizer() {
 
         <div className="lg:col-span-3">
           {suggestion ? (
-            <Card className="border-none shadow-md overflow-hidden bg-white">
-              <div className="bg-primary p-6 text-primary-foreground">
+            <Card className="futuristic-card border-none overflow-hidden h-full">
+              <div className="bg-gradient-to-r from-accent/20 to-transparent p-8 border-b border-white/5">
                 <div className="flex items-center justify-between">
                   <div>
-                    <h3 className="text-xl font-bold font-headline">AI Suggested Schedule</h3>
-                    <p className="text-sm opacity-80">Optimized for productivity and recovery</p>
+                    <h3 className="text-2xl font-black italic text-white">OPTIMIZED_STREAM</h3>
+                    <p className="text-[10px] font-mono text-accent uppercase tracking-widest mt-1">Peak Performance Protocol</p>
                   </div>
-                  <Sparkles className="h-8 w-8 opacity-40" />
+                  <Sparkles className="h-10 w-10 text-accent opacity-40 animate-pulse" />
                 </div>
               </div>
-              <CardContent className="p-6">
-                <div className="mb-6 pb-6 border-b">
-                  <h4 className="text-sm font-bold uppercase text-accent mb-2">Strategy Rationale</h4>
-                  <p className="text-sm text-muted-foreground leading-relaxed italic">
-                    "{suggestion.rationale}"
-                  </p>
+              <CardContent className="p-8">
+                <div className="mb-8 p-6 bg-white/5 rounded-2xl border border-white/10 italic text-sm text-white/80 leading-relaxed">
+                  <span className="text-accent font-black block mb-2 not-italic text-[10px] uppercase tracking-widest">AI RATIONALE:</span>
+                  "{suggestion.rationale}"
                 </div>
                 <div className="space-y-4">
                   {suggestion.dailySchedule.map((item: any, idx: number) => (
-                    <div key={idx} className="flex gap-4 items-start p-3 hover:bg-muted/30 rounded-lg transition-colors border-l-4 border-l-transparent hover:border-l-accent">
-                      <div className="text-xs font-mono text-muted-foreground w-20 pt-1">
-                        {item.startTime} - {item.endTime}
+                    <div key={idx} className="flex gap-6 items-start p-4 hover:bg-white/10 rounded-2xl transition-all border-l-4 border-l-transparent hover:border-l-accent group">
+                      <div className="text-[11px] font-mono text-muted-foreground w-24 pt-1 flex items-center gap-2">
+                        <Clock className="h-3 w-3 text-accent" />
+                        {item.startTime}
                       </div>
                       <div className="flex-1">
-                        <div className="flex items-center gap-2 mb-0.5">
-                          <Badge className={`${item.type === 'academic' ? 'bg-blue-100 text-blue-700' : 'bg-cyan-100 text-cyan-700'} text-[10px] uppercase h-4 px-1.5`}>
+                        <div className="flex items-center gap-2 mb-1">
+                          <Badge className={`${item.type === 'academic' ? 'bg-blue-500/20 text-blue-400 border-blue-500/30' : 'bg-accent/20 text-accent border-accent/30'} text-[9px] font-black uppercase tracking-tighter rounded-md`}>
                             {item.type}
                           </Badge>
                         </div>
-                        <p className="text-sm font-semibold">{item.description}</p>
+                        <p className="text-lg font-bold text-white group-hover:text-accent transition-colors">{item.description}</p>
                       </div>
                     </div>
                   ))}
                 </div>
-                <Button variant="outline" className="w-full mt-8 border-accent text-accent hover:bg-accent hover:text-white group">
-                  Apply to my Calendar <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+                <Button variant="outline" className="w-full mt-10 border-accent/30 text-accent hover:bg-accent hover:text-accent-foreground font-black italic h-14 rounded-2xl group">
+                  EXECUTE SCHEDULE COMMAND <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-2" />
                 </Button>
               </CardContent>
             </Card>
           ) : (
-            <div className="h-full min-h-[400px] border-2 border-dashed rounded-xl flex flex-col items-center justify-center text-center p-8 bg-white/50">
-              <div className="bg-accent/10 p-6 rounded-full mb-4">
-                <Brain className="h-12 w-12 text-accent" />
+            <div className="h-full min-h-[500px] border-2 border-dashed border-white/10 rounded-[2rem] flex flex-col items-center justify-center text-center p-12 bg-white/[0.02]">
+              <div className="bg-accent/10 p-10 rounded-full mb-6 border border-accent/20">
+                <Brain className="h-16 w-16 text-accent animate-pulse" />
               </div>
-              <h3 className="text-xl font-bold mb-2">Awaiting Optimization</h3>
-              <p className="text-muted-foreground max-w-sm mb-6">
-                Click the 'Run Optimizer' button to analyze your current tasks and training load for the perfect daily plan.
+              <h3 className="text-2xl font-black italic text-white mb-3">SYSTEMS IDLE</h3>
+              <p className="text-muted-foreground max-w-xs mb-8 text-sm leading-relaxed">
+                Awaiting input vectors. Run the neural optimizer to generate your peak performance schedule.
               </p>
             </div>
           )}

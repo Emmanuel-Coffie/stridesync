@@ -14,7 +14,8 @@ import {
   User,
   Zap,
   LogOut,
-  LogIn
+  LogIn,
+  Apple
 } from "lucide-react"
 
 import {
@@ -27,10 +28,12 @@ import {
   SidebarMenuItem,
   SidebarSeparator,
 } from "@/components/ui/sidebar"
-import { useUser, useAuth } from "@/firebase"
-import { GoogleAuthProvider, signInWithPopup, signOut } from "firebase/auth"
+import { useUser, useAuth, useFirestore } from "@/firebase"
+import { GoogleAuthProvider, OAuthProvider, signInWithPopup, signOut } from "firebase/auth"
+import { doc, getDoc, serverTimestamp } from "firebase/firestore"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
+import { setDocumentNonBlocking } from "@/firebase/non-blocking-updates"
 
 const mainNavItems = [
   {
@@ -65,13 +68,38 @@ export function AppSidebar() {
   const router = useRouter()
   const { user, isUserLoading } = useUser()
   const auth = useAuth()
+  const db = useFirestore()
 
-  const handleLogin = async () => {
-    const provider = new GoogleAuthProvider()
+  const syncUserProfile = async (authUser: any) => {
+    if (!db || !authUser) return;
+    const userRef = doc(db, 'users', authUser.uid);
+    const userDoc = await getDoc(userRef);
+
+    if (!userDoc.exists()) {
+      setDocumentNonBlocking(userRef, {
+        id: authUser.uid,
+        email: authUser.email || '',
+        firstName: authUser.displayName?.split(' ')[0] || '',
+        lastName: authUser.displayName?.split(' ').slice(1).join(' ') || '',
+        createdAt: serverTimestamp(),
+        updatedAt: serverTimestamp(),
+      }, { merge: true });
+    }
+  };
+
+  const handleLogin = async (providerType: 'google' | 'apple') => {
+    let provider;
+    if (providerType === 'google') {
+      provider = new GoogleAuthProvider();
+    } else {
+      provider = new OAuthProvider('apple.com');
+    }
+
     try {
-      await signInWithPopup(auth, provider)
+      const result = await signInWithPopup(auth, provider);
+      await syncUserProfile(result.user);
     } catch (error) {
-      console.error("Login failed", error)
+      console.error("Login failed", error);
     }
   }
 
@@ -115,10 +143,10 @@ export function AppSidebar() {
         </SidebarMenu>
       </SidebarContent>
       <SidebarFooter className="p-4">
-        <div className="glass-panel rounded-2xl p-4 flex flex-col gap-4">
+        <div className="glass-panel rounded-2xl p-4 flex flex-col gap-3">
           {user ? (
             <>
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-3 mb-2">
                 <Avatar className="h-10 w-10 border-2 border-accent/20">
                   <AvatarImage src={user.photoURL || undefined} />
                   <AvatarFallback className="bg-primary/20 text-primary">{user.displayName?.charAt(0)}</AvatarFallback>
@@ -139,14 +167,24 @@ export function AppSidebar() {
               </Button>
             </>
           ) : (
-            <Button 
-              className="w-full bg-primary hover:bg-primary/90 text-white font-bold rounded-xl h-10 shadow-lg shadow-primary/20"
-              onClick={handleLogin}
-              disabled={isUserLoading}
-            >
-              <LogIn className="mr-2 size-4" />
-              Sign In
-            </Button>
+            <div className="flex flex-col gap-2">
+              <Button 
+                className="w-full bg-primary hover:bg-primary/90 text-white font-bold rounded-xl h-10 shadow-lg shadow-primary/20"
+                onClick={() => handleLogin('google')}
+                disabled={isUserLoading}
+              >
+                <LogIn className="mr-2 size-4" />
+                Google Sign In
+              </Button>
+              <Button 
+                className="w-full bg-white/10 hover:bg-white/20 text-white font-bold rounded-xl h-10 border border-white/10"
+                onClick={() => handleLogin('apple')}
+                disabled={isUserLoading}
+              >
+                <Apple className="mr-2 size-4" />
+                Apple Sign In
+              </Button>
+            </div>
           )}
         </div>
       </SidebarFooter>
