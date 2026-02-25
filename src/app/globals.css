@@ -23,7 +23,7 @@
     --border: 214 32% 91%;
     --input: 214 32% 91%;
     --ring: 221 83% 53%;
-    --radius: 1rem;
+    --radius: 1.25rem;
     --sidebar-background: 210 40% 98%;
     --sidebar-foreground: 215 16% 47%;
     --sidebar-primary: 221 83% 53%;
@@ -35,32 +35,32 @@
   }
 
   .dark {
-    --background: 230 25% 6%;
+    --background: 230 25% 4%;
     --foreground: 210 40% 98%;
-    --card: 230 25% 10%;
+    --card: 230 25% 8%;
     --card-foreground: 210 40% 98%;
-    --popover: 230 25% 10%;
+    --popover: 230 25% 8%;
     --popover-foreground: 210 40% 98%;
     --primary: 220 100% 60%;
     --primary-foreground: 210 40% 98%;
-    --secondary: 230 20% 15%;
+    --secondary: 230 20% 12%;
     --secondary-foreground: 210 40% 98%;
-    --muted: 230 20% 15%;
+    --muted: 230 20% 12%;
     --muted-foreground: 215 20% 65%;
-    --accent: 184 100% 50%;
-    --accent-foreground: 230 25% 6%;
+    --accent: 184 100% 45%;
+    --accent-foreground: 230 25% 4%;
     --destructive: 0 84% 60%;
     --destructive-foreground: 210 40% 98%;
-    --border: 230 20% 20%;
-    --input: 230 20% 20%;
+    --border: 230 20% 18%;
+    --input: 230 20% 18%;
     --ring: 220 100% 60%;
-    --sidebar-background: 230 25% 4%;
+    --sidebar-background: 230 25% 2%;
     --sidebar-foreground: 215 20% 65%;
     --sidebar-primary: 220 100% 60%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 230 20% 15%;
+    --sidebar-accent: 230 20% 10%;
     --sidebar-accent-foreground: 220 100% 60%;
-    --sidebar-border: 230 20% 15%;
+    --sidebar-border: 230 20% 12%;
     --sidebar-ring: 220 100% 60%;
   }
 }
@@ -70,30 +70,43 @@
     @apply border-border;
   }
   body {
-    @apply bg-background text-foreground font-body antialiased transition-colors duration-300;
+    @apply bg-background text-foreground font-body antialiased transition-colors duration-500 selection:bg-accent selection:text-accent-foreground;
   }
 }
 
 .futuristic-card {
-  @apply bg-card/60 dark:bg-card/40 backdrop-blur-xl border border-border/50 shadow-lg shadow-black/5 dark:shadow-black/20;
+  @apply bg-card/50 dark:bg-card/30 backdrop-blur-2xl border border-border/40 shadow-2xl transition-all duration-300;
 }
 
 .neon-glow {
-  box-shadow: 0 0 15px hsl(var(--accent) / 0.3);
+  box-shadow: 0 0 20px hsl(var(--accent) / 0.25);
 }
 
 .glass-panel {
-  @apply bg-background/70 dark:bg-background/50 backdrop-blur-md border border-border;
+  @apply bg-background/60 dark:bg-background/40 backdrop-blur-2xl border border-border/50;
 }
 
 .bg-mesh {
   background-image: 
-    radial-gradient(at 0% 0%, hsla(221, 83%, 53%, 0.05) 0px, transparent 50%),
-    radial-gradient(at 100% 100%, hsla(184, 100%, 40%, 0.05) 0px, transparent 50%);
+    radial-gradient(at 0% 0%, hsla(221, 83%, 53%, 0.1) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, hsla(184, 100%, 40%, 0.1) 0px, transparent 50%),
+    radial-gradient(at 50% 50%, hsla(221, 83%, 53%, 0.05) 0px, transparent 80%);
 }
 
 .dark .bg-mesh {
   background-image: 
-    radial-gradient(at 0% 0%, hsla(220, 100%, 15%, 0.15) 0px, transparent 50%),
-    radial-gradient(at 100% 100%, hsla(184, 100%, 15%, 0.1) 0px, transparent 50%);
+    radial-gradient(at 0% 0%, hsla(220, 100%, 15%, 0.2) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, hsla(184, 100%, 15%, 0.15) 0px, transparent 50%),
+    radial-gradient(at 50% 0%, hsla(220, 100%, 10%, 0.1) 0px, transparent 70%);
+}
+
+/* Custom Animations */
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
 }
