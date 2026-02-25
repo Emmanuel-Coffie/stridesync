@@ -83,7 +83,10 @@ export function AppContent({ children }: { children: ReactNode }) {
 
   if (!mounted) return null;
 
-  if (!user && !isUserLoading) {
+  // Silent initialization logic - no loading state icons per user request
+  if (isUserLoading) return null;
+
+  if (!user) {
     return (
       <div className="h-screen w-full bg-background relative flex flex-col items-center overflow-hidden">
         {/* Decorative background element */}
@@ -144,7 +147,7 @@ export function AppContent({ children }: { children: ReactNode }) {
             <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest opacity-50">Initialize neural profile synchronization</p>
           </div>
 
-          {/* Compact Feature Grid */}
+          {/* Compact Feature Grid - Columns for Space Optimization */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 w-full max-w-5xl">
             {[
               { icon: GraduationCap, title: "ACADEMIC EDGE", desc: "Sync your course load." },
@@ -188,9 +191,6 @@ export function AppContent({ children }: { children: ReactNode }) {
       </div>
     );
   }
-
-  // Silent initialization logic - no loading state icons
-  if (isUserLoading) return null;
 
   return (
     <>
