@@ -1,11 +1,10 @@
-
 "use client"
 
 import { useState } from "react"
-import { Plus, Search, Filter, MoreVertical, GraduationCap, Calendar, Clock, AlertCircle } from "lucide-react"
+import { Plus, Search, GraduationCap, Calendar, AlertCircle } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
+import { Card, CardHeader } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Checkbox } from "@/components/ui/checkbox"
@@ -77,7 +76,7 @@ export default function AcademicTasks() {
     <div className="space-y-8 animate-in slide-in-from-bottom-4 duration-500">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h1 className="text-4xl font-black font-headline text-white tracking-tight flex items-center gap-3">
+          <h1 className="text-4xl font-black font-headline text-foreground tracking-tight flex items-center gap-3">
             <GraduationCap className="h-10 w-10 text-accent" />
             ACADEMIC <span className="text-accent">MANAGER</span>
           </h1>
@@ -86,11 +85,11 @@ export default function AcademicTasks() {
         
         <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
           <DialogTrigger asChild>
-            <Button className="bg-primary hover:bg-primary/90 text-white font-bold rounded-xl h-12 px-6 shadow-xl shadow-primary/20">
+            <Button className="bg-primary hover:bg-primary/90 text-primary-foreground font-bold rounded-xl h-12 px-6 shadow-xl shadow-primary/20">
               <Plus className="mr-2 h-5 w-5" /> NEW TASK
             </Button>
           </DialogTrigger>
-          <DialogContent className="bg-card border-white/5 text-white">
+          <DialogContent className="bg-card border-border text-foreground">
             <DialogHeader>
               <DialogTitle className="text-2xl font-black italic">DEPLOY NEW TASK</DialogTitle>
             </DialogHeader>
@@ -102,7 +101,7 @@ export default function AcademicTasks() {
                   placeholder="e.g. Physics Lab Report" 
                   value={newTask.title}
                   onChange={(e) => setNewTask({...newTask, title: e.target.value})}
-                  className="bg-background border-white/10"
+                  className="bg-background border-border"
                 />
               </div>
               <div className="grid gap-2">
@@ -112,17 +111,17 @@ export default function AcademicTasks() {
                   placeholder="e.g. Physics" 
                   value={newTask.subject}
                   onChange={(e) => setNewTask({...newTask, subject: e.target.value})}
-                  className="bg-background border-white/10"
+                  className="bg-background border-border"
                 />
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <div className="grid gap-2">
                   <Label>Priority</Label>
                   <Select value={newTask.priority} onValueChange={(v) => setNewTask({...newTask, priority: v})}>
-                    <SelectTrigger className="bg-background border-white/10">
+                    <SelectTrigger className="bg-background border-border">
                       <SelectValue />
                     </SelectTrigger>
-                    <SelectContent className="bg-card border-white/5 text-white">
+                    <SelectContent className="bg-card border-border text-foreground">
                       <SelectItem value="high">High Intensity</SelectItem>
                       <SelectItem value="medium">Medium</SelectItem>
                       <SelectItem value="low">Low Priority</SelectItem>
@@ -135,7 +134,7 @@ export default function AcademicTasks() {
                     type="date" 
                     value={newTask.dueDate}
                     onChange={(e) => setNewTask({...newTask, dueDate: e.target.value})}
-                    className="bg-background border-white/10"
+                    className="bg-background border-border"
                   />
                 </div>
               </div>
@@ -152,37 +151,37 @@ export default function AcademicTasks() {
           <div className="flex flex-col md:flex-row items-center justify-between gap-4 mb-6">
             <div className="relative w-full md:w-96">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-              <Input placeholder="Filter by command..." className="pl-10 bg-white/5 border-white/10 h-11" />
+              <Input placeholder="Filter by command..." className="pl-10 bg-background/50 border-border h-11" />
             </div>
           </div>
           <Tabs defaultValue="all" className="w-full">
-            <TabsList className="bg-transparent border-b border-white/10 rounded-none w-full justify-start h-auto p-0">
+            <TabsList className="bg-transparent border-b border-border rounded-none w-full justify-start h-auto p-0">
               <TabsTrigger value="all" className="rounded-none border-b-2 border-transparent data-[state=active]:border-accent data-[state=active]:text-accent data-[state=active]:bg-transparent px-8 py-4 font-bold uppercase tracking-widest text-xs">All Systems</TabsTrigger>
               <TabsTrigger value="pending" className="rounded-none border-b-2 border-transparent data-[state=active]:border-accent data-[state=active]:text-accent data-[state=active]:bg-transparent px-8 py-4 font-bold uppercase tracking-widest text-xs">Active</TabsTrigger>
               <TabsTrigger value="completed" className="rounded-none border-b-2 border-transparent data-[state=active]:border-accent data-[state=active]:text-accent data-[state=active]:bg-transparent px-8 py-4 font-bold uppercase tracking-widest text-xs">Archived</TabsTrigger>
             </TabsList>
             
             <TabsContent value="all" className="mt-0">
-              <div className="divide-y divide-white/5">
+              <div className="divide-y divide-border">
                 {isLoading ? (
                   <div className="p-8 text-center text-muted-foreground animate-pulse">Syncing data stream...</div>
                 ) : tasks?.length === 0 ? (
                   <div className="p-12 text-center text-muted-foreground italic">No active task profiles detected.</div>
                 ) : (
                   tasks?.map((task) => (
-                    <div key={task.id} className="flex items-center justify-between p-6 hover:bg-white/5 transition-all group border-l-4 border-l-transparent hover:border-l-accent">
+                    <div key={task.id} className="flex items-center justify-between p-6 hover:bg-accent/5 transition-all group border-l-4 border-l-transparent hover:border-l-accent">
                       <div className="flex items-center gap-6">
                         <Checkbox 
                           checked={task.status === 'completed'} 
                           onCheckedChange={() => toggleTaskStatus(task.id, task.status)}
-                          className="h-6 w-6 rounded-md border-white/20 data-[state=checked]:bg-accent data-[state=checked]:text-accent-foreground"
+                          className="h-6 w-6 rounded-md border-border data-[state=checked]:bg-accent data-[state=checked]:text-accent-foreground"
                         />
                         <div>
-                          <h4 className={`text-lg font-bold ${task.status === 'completed' ? 'line-through text-muted-foreground opacity-50' : 'text-white'}`}>
+                          <h4 className={`text-lg font-bold ${task.status === 'completed' ? 'line-through text-muted-foreground opacity-50' : 'text-foreground'}`}>
                             {task.title}
                           </h4>
                           <div className="flex items-center gap-4 mt-2">
-                            <Badge variant="outline" className="bg-white/5 text-[10px] uppercase font-black tracking-widest px-2 py-0.5 border-white/10 text-accent">
+                            <Badge variant="outline" className="bg-background/50 text-[10px] uppercase font-black tracking-widest px-2 py-0.5 border-border text-accent">
                               {task.subject}
                             </Badge>
                             <span className="text-[10px] font-mono text-muted-foreground flex items-center gap-1.5">

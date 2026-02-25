@@ -1,9 +1,7 @@
-
 "use client"
 
 import { Calendar } from "@/components/ui/calendar"
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
-import { Badge } from "@/components/ui/badge"
 import { GraduationCap, Dumbbell, CalendarDays, Clock, Target } from "lucide-react"
 import { useState } from "react"
 import { useUser, useFirestore, useCollection, useMemoFirebase } from "@/firebase"
@@ -27,16 +25,16 @@ export default function CalendarView() {
   const { data: tasks } = useCollection(academicQuery);
   const { data: sessions } = useCollection(trainingQuery);
 
-  const selectedDateStr = date?.toISOString().split('T')[0];
+  const selectedDateStr = date ? new Date(date.getTime() - date.getTimezoneOffset() * 60000).toISOString().split('T')[0] : '';
   
   const dailyEvents = [
-    ...(tasks || []).filter(t => t.dueDate.startsWith(selectedDateStr || '')).map(t => ({
+    ...(tasks || []).filter(t => t.dueDate === selectedDateStr).map(t => ({
       title: t.title,
       time: 'ALL DAY',
       type: 'academic' as const,
       subject: t.subject
     })),
-    ...(sessions || []).filter(s => s.startTime.startsWith(selectedDateStr || '')).map(s => ({
+    ...(sessions || []).filter(s => s.startTime.startsWith(selectedDateStr)).map(s => ({
       title: s.title,
       time: new Date(s.startTime).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
       type: 'training' as const,
@@ -66,9 +64,9 @@ export default function CalendarView() {
               mode="single"
               selected={date}
               onSelect={setDate}
-              className="rounded-3xl border border-border p-4 bg-background/40 backdrop-blur-md"
+              className="rounded-3xl border border-border p-4 bg-background/60 backdrop-blur-md"
               classNames={{
-                day_selected: "bg-primary text-white hover:bg-primary/90 rounded-xl",
+                day_selected: "bg-primary text-primary-foreground hover:bg-primary/90 rounded-xl",
                 day_today: "bg-accent/20 text-accent font-black underline rounded-xl",
                 day: "h-12 w-12 font-bold hover:bg-accent/10 transition-colors rounded-xl",
                 head_cell: "text-muted-foreground font-black text-[10px] uppercase tracking-widest pb-4",

@@ -1,4 +1,3 @@
-
 "use client"
 
 import { Bar, BarChart, CartesianGrid, XAxis, YAxis } from "recharts"
@@ -24,7 +23,6 @@ export function PerformanceChart() {
   const { data: tasks } = useCollection(academicQuery);
   const { data: sessions } = useCollection(trainingQuery);
 
-  // Generate mock distribution based on actual counts for visual variety
   const chartData = [
     { day: "Mon", academic: (tasks?.length || 0) * 0.4, training: (sessions?.length || 0) * 0.3 },
     { day: "Tue", academic: (tasks?.length || 0) * 0.3, training: (sessions?.length || 0) * 0.5 },
@@ -49,22 +47,22 @@ export function PerformanceChart() {
   return (
     <Card className="futuristic-card border-none">
       <CardHeader>
-        <CardTitle className="text-xl font-black italic text-white tracking-tight">VECTOR_DISTRIBUTION</CardTitle>
+        <CardTitle className="text-xl font-black italic text-foreground tracking-tight">VECTOR_DISTRIBUTION</CardTitle>
         <CardDescription className="text-xs font-mono uppercase tracking-widest text-muted-foreground">Weekly System Load Analysis</CardDescription>
       </CardHeader>
       <CardContent>
         <ChartContainer config={chartConfig} className="h-[300px] w-full">
           <BarChart data={chartData}>
-            <CartesianGrid vertical={false} strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" />
+            <CartesianGrid vertical={false} strokeDasharray="3 3" stroke="hsla(var(--foreground), 0.05)" />
             <XAxis
               dataKey="day"
               tickLine={false}
               tickMargin={10}
               axisLine={false}
-              tick={{ fill: 'rgba(255,255,255,0.3)', fontSize: 10, fontWeight: 'bold' }}
+              tick={{ fill: 'hsla(var(--foreground), 0.4)', fontSize: 10, fontWeight: 'bold' }}
             />
             <YAxis hide />
-            <ChartTooltip content={<ChartTooltipContent hideLabel className="bg-card/95 backdrop-blur-xl border-white/10" />} />
+            <ChartTooltip content={<ChartTooltipContent hideLabel className="bg-card/95 backdrop-blur-xl border-border" />} />
             <Bar
               dataKey="academic"
               fill="var(--color-academic)"

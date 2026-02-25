@@ -1,8 +1,7 @@
-
 "use client"
 
 import { useState } from "react"
-import { Sparkles, Brain, Clock, CheckCircle2, Loader2, ArrowRight } from "lucide-react"
+import { Sparkles, Brain, Clock, Loader2, ArrowRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
@@ -50,7 +49,7 @@ export default function SmartOptimizer() {
         })),
         trainingSessions: (trainingSessions || []).map(s => ({
           description: s.title,
-          duration: "90 minutes" // Defaulting duration for now
+          duration: "90 minutes"
         })),
         personalAvailability: [
           { day: "Today", timeSlots: ["8:00 AM - 10:00 AM", "2:00 PM - 5:00 PM", "7:00 PM - 9:00 PM"] }
@@ -89,7 +88,7 @@ export default function SmartOptimizer() {
     <div className="space-y-8 animate-in zoom-in-95 duration-500">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h1 className="text-4xl font-black italic tracking-tighter text-white flex items-center gap-3">
+          <h1 className="text-4xl font-black italic tracking-tighter text-foreground flex items-center gap-3">
             <Sparkles className="h-10 w-10 text-accent" />
             NEURAL <span className="text-accent">OPTIMIZER</span>
           </h1>
@@ -109,9 +108,9 @@ export default function SmartOptimizer() {
                 <h5 className="text-[10px] font-black text-accent uppercase tracking-widest">Academic Vectors</h5>
                 <div className="space-y-2">
                   {academicTasks?.slice(0, 3).map((task) => (
-                    <div key={task.id} className="p-3 bg-white/5 rounded-xl border border-white/10 flex items-center justify-between">
-                      <span className="text-sm font-bold text-white truncate mr-2">{task.title}</span>
-                      <Badge variant="outline" className="text-[9px] font-mono border-white/20">{task.dueDate}</Badge>
+                    <div key={task.id} className="p-3 bg-background/50 rounded-xl border border-border flex items-center justify-between">
+                      <span className="text-sm font-bold text-foreground truncate mr-2">{task.title}</span>
+                      <Badge variant="outline" className="text-[9px] font-mono border-border">{task.dueDate}</Badge>
                     </div>
                   ))}
                   {(!academicTasks || academicTasks.length === 0) && (
@@ -124,9 +123,9 @@ export default function SmartOptimizer() {
                 <h5 className="text-[10px] font-black text-primary uppercase tracking-widest">Athletic Vectors</h5>
                 <div className="space-y-2">
                   {trainingSessions?.slice(0, 3).map((session) => (
-                    <div key={session.id} className="p-3 bg-white/5 rounded-xl border border-white/10 flex items-center justify-between">
-                      <span className="text-sm font-bold text-white truncate mr-2">{session.title}</span>
-                      <Badge variant="outline" className="text-[9px] font-mono border-white/20">ACTIVE</Badge>
+                    <div key={session.id} className="p-3 bg-background/50 rounded-xl border border-border flex items-center justify-between">
+                      <span className="text-sm font-bold text-foreground truncate mr-2">{session.title}</span>
+                      <Badge variant="outline" className="text-[9px] font-mono border-border">ACTIVE</Badge>
                     </div>
                   ))}
                   {(!trainingSessions || trainingSessions.length === 0) && (
@@ -137,7 +136,7 @@ export default function SmartOptimizer() {
 
               <Button 
                 onClick={handleOptimize} 
-                className="w-full bg-primary hover:bg-primary/90 text-white font-black h-14 rounded-2xl shadow-2xl shadow-primary/20 mt-4 italic"
+                className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-black h-14 rounded-2xl shadow-2xl shadow-primary/20 mt-4 italic"
                 disabled={isOptimizing}
               >
                 {isOptimizing ? (
@@ -157,34 +156,34 @@ export default function SmartOptimizer() {
         <div className="lg:col-span-3">
           {suggestion ? (
             <Card className="futuristic-card border-none overflow-hidden h-full">
-              <div className="bg-gradient-to-r from-accent/20 to-transparent p-8 border-b border-white/5">
+              <div className="bg-gradient-to-r from-accent/10 to-transparent p-8 border-b border-border">
                 <div className="flex items-center justify-between">
                   <div>
-                    <h3 className="text-2xl font-black italic text-white">OPTIMIZED_STREAM</h3>
+                    <h3 className="text-2xl font-black italic text-foreground">OPTIMIZED_STREAM</h3>
                     <p className="text-[10px] font-mono text-accent uppercase tracking-widest mt-1">Peak Performance Protocol</p>
                   </div>
                   <Sparkles className="h-10 w-10 text-accent opacity-40 animate-pulse" />
                 </div>
               </div>
               <CardContent className="p-8">
-                <div className="mb-8 p-6 bg-white/5 rounded-2xl border border-white/10 italic text-sm text-white/80 leading-relaxed">
+                <div className="mb-8 p-6 bg-background/50 rounded-2xl border border-border italic text-sm text-foreground/80 leading-relaxed">
                   <span className="text-accent font-black block mb-2 not-italic text-[10px] uppercase tracking-widest">AI RATIONALE:</span>
                   "{suggestion.rationale}"
                 </div>
                 <div className="space-y-4">
                   {suggestion.dailySchedule.map((item: any, idx: number) => (
-                    <div key={idx} className="flex gap-6 items-start p-4 hover:bg-white/10 rounded-2xl transition-all border-l-4 border-l-transparent hover:border-l-accent group">
+                    <div key={idx} className="flex gap-6 items-start p-4 hover:bg-accent/5 rounded-2xl transition-all border-l-4 border-l-transparent hover:border-l-accent group">
                       <div className="text-[11px] font-mono text-muted-foreground w-24 pt-1 flex items-center gap-2">
                         <Clock className="h-3 w-3 text-accent" />
                         {item.startTime}
                       </div>
                       <div className="flex-1">
                         <div className="flex items-center gap-2 mb-1">
-                          <Badge className={`${item.type === 'academic' ? 'bg-blue-500/20 text-blue-400 border-blue-500/30' : 'bg-accent/20 text-accent border-accent/30'} text-[9px] font-black uppercase tracking-tighter rounded-md`}>
+                          <Badge className={`${item.type === 'academic' ? 'bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/30' : 'bg-accent/10 text-accent border-accent/30'} text-[9px] font-black uppercase tracking-tighter rounded-md`}>
                             {item.type}
                           </Badge>
                         </div>
-                        <p className="text-lg font-bold text-white group-hover:text-accent transition-colors">{item.description}</p>
+                        <p className="text-lg font-bold text-foreground group-hover:text-accent transition-colors">{item.description}</p>
                       </div>
                     </div>
                   ))}
@@ -195,11 +194,11 @@ export default function SmartOptimizer() {
               </CardContent>
             </Card>
           ) : (
-            <div className="h-full min-h-[500px] border-2 border-dashed border-white/10 rounded-[2rem] flex flex-col items-center justify-center text-center p-12 bg-white/[0.02]">
+            <div className="h-full min-h-[500px] border-2 border-dashed border-border rounded-[2rem] flex flex-col items-center justify-center text-center p-12 bg-background/20">
               <div className="bg-accent/10 p-10 rounded-full mb-6 border border-accent/20">
                 <Brain className="h-16 w-16 text-accent animate-pulse" />
               </div>
-              <h3 className="text-2xl font-black italic text-white mb-3">SYSTEMS IDLE</h3>
+              <h3 className="text-2xl font-black italic text-foreground mb-3">SYSTEMS IDLE</h3>
               <p className="text-muted-foreground max-w-xs mb-8 text-sm leading-relaxed">
                 Awaiting input vectors. Run the neural optimizer to generate your peak performance schedule.
               </p>

@@ -1,4 +1,3 @@
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -17,8 +16,8 @@
     --secondary-foreground: 222 47% 11%;
     --muted: 210 40% 96%;
     --muted-foreground: 215 16% 47%;
-    --accent: 184 100% 40%;
-    --accent-foreground: 222 47% 11%;
+    --accent: 184 100% 35%;
+    --accent-foreground: 0 0% 100%;
     --destructive: 0 84% 60%;
     --destructive-foreground: 210 40% 98%;
     --border: 214 32% 91%;
@@ -76,11 +75,7 @@
 }
 
 .futuristic-card {
-  @apply bg-card/40 backdrop-blur-xl border border-border shadow-[0_0_20px_rgba(0,0,0,0.1)];
-}
-
-.dark .futuristic-card {
-  @apply bg-card/50 shadow-[0_0_20px_rgba(0,0,0,0.3)];
+  @apply bg-card/60 dark:bg-card/40 backdrop-blur-xl border border-border/50 shadow-lg shadow-black/5 dark:shadow-black/20;
 }
 
 .neon-glow {
@@ -88,13 +83,13 @@
 }
 
 .glass-panel {
-  @apply bg-background/50 backdrop-blur-md border border-border;
+  @apply bg-background/70 dark:bg-background/50 backdrop-blur-md border border-border;
 }
 
 .bg-mesh {
   background-image: 
-    radial-gradient(at 0% 0%, hsla(220, 100%, 15%, 0.1) 0px, transparent 50%),
-    radial-gradient(at 100% 100%, hsla(184, 100%, 15%, 0.1) 0px, transparent 50%);
+    radial-gradient(at 0% 0%, hsla(221, 83%, 53%, 0.05) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, hsla(184, 100%, 40%, 0.05) 0px, transparent 50%);
 }
 
 .dark .bg-mesh {

@@ -1,4 +1,3 @@
-
 "use client"
 
 import { DashboardStats } from "@/components/dashboard/stats-cards";
@@ -43,13 +42,13 @@ export default function Home() {
           <div className="absolute inset-0 bg-accent/20 blur-[100px] rounded-full" />
           <Zap className="h-24 w-24 text-accent relative animate-pulse fill-accent/10" />
         </div>
-        <h1 className="text-6xl font-black italic tracking-tighter text-white mb-6">STRIDE<span className="text-accent">SYNC</span></h1>
+        <h1 className="text-6xl font-black italic tracking-tighter text-foreground mb-6">STRIDE<span className="text-accent">SYNC</span></h1>
         <p className="text-xl text-muted-foreground max-w-2xl mb-12 leading-relaxed font-light">
           The next generation of athlete management. Sync your academic dominance with your physical peak. 
           Powered by intelligence, designed for champions.
         </p>
         <div className="flex gap-4">
-          <Button size="lg" className="bg-primary hover:bg-primary/90 text-white font-black px-10 h-14 rounded-2xl shadow-2xl shadow-primary/20 text-lg italic">
+          <Button size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground font-black px-10 h-14 rounded-2xl shadow-2xl shadow-primary/20 text-lg italic">
             INITIALIZE SYSTEMS
           </Button>
         </div>
@@ -59,25 +58,25 @@ export default function Home() {
 
   return (
     <div className="space-y-10 animate-in fade-in duration-700">
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 border-b border-white/5 pb-10">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 border-b border-border pb-10">
         <div>
           <div className="flex items-center gap-2 mb-2">
             <Badge variant="outline" className="bg-accent/10 text-accent border-accent/20 font-black italic">SYSTEMS ONLINE</Badge>
             <span className="text-[10px] font-mono text-muted-foreground uppercase tracking-widest">v2.4.0 ALPHA</span>
           </div>
-          <h1 className="text-5xl font-black italic tracking-tighter text-white">
+          <h1 className="text-5xl font-black italic tracking-tighter text-foreground">
             WELCOME BACK, <span className="text-accent uppercase">{user?.displayName?.split(' ')[0] || 'ATHLETE'}</span>
           </h1>
           <p className="text-muted-foreground mt-2 font-medium">Ready for your next cycle of excellence?</p>
         </div>
         <div className="flex gap-4">
-          <Button variant="outline" className="border-white/10 bg-white/5 hover:bg-white/10 h-12 rounded-xl px-6" asChild>
+          <Button variant="outline" className="border-border bg-card/50 hover:bg-accent/10 h-12 rounded-xl px-6" asChild>
             <Link href="/calendar">
               <CalendarDays className="mr-2 h-4 w-4 text-accent" />
               CALENDAR_STREAM
             </Link>
           </Button>
-          <Button className="bg-primary hover:bg-primary/90 text-white font-black h-12 rounded-xl px-6 shadow-xl shadow-primary/20" asChild>
+          <Button className="bg-primary hover:bg-primary/90 text-primary-foreground font-black h-12 rounded-xl px-6 shadow-xl shadow-primary/20" asChild>
             <Link href="/optimize">
               <Sparkles className="mr-2 h-4 w-4" />
               SMART_OPTIMIZE
@@ -93,14 +92,14 @@ export default function Home() {
           <PerformanceChart />
           
           <Card className="futuristic-card border-none overflow-hidden group">
-            <div className="bg-gradient-to-r from-primary/20 via-transparent to-transparent p-8 border-b border-white/5">
+            <div className="bg-gradient-to-r from-primary/10 via-transparent to-transparent p-8 border-b border-border/50">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-4">
                   <div className="bg-primary p-3 rounded-2xl shadow-lg shadow-primary/30">
-                    <Sparkles className="h-6 w-6 text-white" />
+                    <Sparkles className="h-6 w-6 text-primary-foreground" />
                   </div>
                   <div>
-                    <h3 className="text-2xl font-black italic text-white flex items-center gap-2">
+                    <h3 className="text-2xl font-black italic text-foreground flex items-center gap-2">
                       CORE_INSIGHT
                     </h3>
                     <p className="text-sm text-muted-foreground font-mono">Neural Analysis Engine</p>
@@ -114,7 +113,7 @@ export default function Home() {
                   <Trophy className="h-8 w-8 text-accent" />
                 </div>
                 <div>
-                  <p className="text-lg leading-relaxed text-white/90">
+                  <p className="text-lg leading-relaxed text-foreground/90">
                     Your current workload analysis indicates a 15% increase in cognitive load. 
                     We recommend shifting <strong className="text-accent underline decoration-accent/30 underline-offset-4">Weight Training</strong> to 
                     the 06:00 slot to maximize neuro-recovery windows before your exams.
@@ -134,7 +133,7 @@ export default function Home() {
           <Card className="futuristic-card border-none h-full bg-sidebar/50">
             <CardHeader className="p-8 pb-4">
               <div className="flex items-center justify-between mb-2">
-                <CardTitle className="text-xl font-black italic tracking-tight text-white">UPCOMING_AGENDA</CardTitle>
+                <CardTitle className="text-xl font-black italic tracking-tight text-foreground">UPCOMING_AGENDA</CardTitle>
                 <Target className="h-5 w-5 text-accent" />
               </div>
               <CardDescription className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Next 72 Hour Operational Cycle</CardDescription>
@@ -142,31 +141,31 @@ export default function Home() {
             <CardContent className="p-4 pt-0">
               <div className="space-y-3">
                 {academicTasks?.map((task) => (
-                  <div key={task.id} className="p-4 rounded-2xl bg-white/5 border border-white/5 flex items-center justify-between hover:bg-white/10 transition-colors cursor-pointer group">
+                  <div key={task.id} className="p-4 rounded-2xl bg-background/50 border border-border/50 flex items-center justify-between hover:bg-accent/5 transition-colors cursor-pointer group">
                     <div className="flex items-center gap-4">
-                      <div className="p-3 rounded-xl bg-blue-500/20 text-blue-400">
+                      <div className="p-3 rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400">
                         <GraduationCap className="h-5 w-5" />
                       </div>
                       <div>
-                        <p className="text-sm font-bold text-white group-hover:text-accent transition-colors">{task.title}</p>
+                        <p className="text-sm font-bold text-foreground group-hover:text-accent transition-colors">{task.title}</p>
                         <p className="text-[10px] font-mono text-muted-foreground uppercase">{task.dueDate}</p>
                       </div>
                     </div>
-                    <Badge variant="outline" className="border-white/10 text-[9px] font-black">{task.priority.slice(0, 1)}</Badge>
+                    <Badge variant="outline" className="border-border text-[9px] font-black">{task.priority.slice(0, 1)}</Badge>
                   </div>
                 ))}
                 {trainingSessions?.map((session) => (
-                  <div key={session.id} className="p-4 rounded-2xl bg-white/5 border border-white/5 flex items-center justify-between hover:bg-white/10 transition-colors cursor-pointer group">
+                  <div key={session.id} className="p-4 rounded-2xl bg-background/50 border border-border/50 flex items-center justify-between hover:bg-accent/5 transition-colors cursor-pointer group">
                     <div className="flex items-center gap-4">
-                      <div className="p-3 rounded-xl bg-accent/20 text-accent">
+                      <div className="p-3 rounded-xl bg-accent/10 text-accent">
                         <Dumbbell className="h-5 w-5" />
                       </div>
                       <div>
-                        <p className="text-sm font-bold text-white group-hover:text-accent transition-colors">{session.title}</p>
+                        <p className="text-sm font-bold text-foreground group-hover:text-accent transition-colors">{session.title}</p>
                         <p className="text-[10px] font-mono text-muted-foreground uppercase">{session.startTime}</p>
                       </div>
                     </div>
-                    <Badge variant="outline" className="border-white/10 text-[9px] font-black">ATH</Badge>
+                    <Badge variant="outline" className="border-border text-[9px] font-black">ATH</Badge>
                   </div>
                 ))}
                 {(academicTasks?.length === 0 && trainingSessions?.length === 0) && (
@@ -176,7 +175,7 @@ export default function Home() {
                 )}
               </div>
               <div className="p-4 mt-4">
-                <Button variant="ghost" className="w-full text-xs font-black italic text-muted-foreground hover:text-white" asChild>
+                <Button variant="ghost" className="w-full text-xs font-black italic text-muted-foreground hover:text-foreground" asChild>
                   <Link href="/academic">FULL_SYSTEM_VIEW</Link>
                 </Button>
               </div>

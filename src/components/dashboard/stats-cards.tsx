@@ -1,10 +1,9 @@
-
 "use client"
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { BookOpen, Trophy, Clock, CheckCircle2 } from "lucide-react";
 import { useUser, useFirestore, useCollection, useMemoFirebase } from "@/firebase";
-import { collection, query, where } from "firebase/firestore";
+import { collection, query } from "firebase/firestore";
 
 export function DashboardStats() {
   const { user } = useUser();
@@ -34,7 +33,7 @@ export function DashboardStats() {
       value: pendingTasks.toString(),
       description: `${totalTasks} total logged`,
       icon: BookOpen,
-      color: "text-blue-400",
+      color: "text-blue-500",
       accent: "border-blue-500/20",
     },
     {
@@ -50,7 +49,7 @@ export function DashboardStats() {
       value: "82%",
       description: "Optimal workload state",
       icon: Clock,
-      color: "text-purple-400",
+      color: "text-purple-500",
       accent: "border-purple-500/20",
     },
     {
@@ -58,7 +57,7 @@ export function DashboardStats() {
       value: `${completionRate}%`,
       description: "Weekly completion rate",
       icon: CheckCircle2,
-      color: "text-emerald-400",
+      color: "text-emerald-500",
       accent: "border-emerald-500/20",
     },
   ];
@@ -72,7 +71,7 @@ export function DashboardStats() {
             <stat.icon className={`h-4 w-4 ${stat.color}`} />
           </CardHeader>
           <CardContent>
-            <div className="text-3xl font-black italic text-white">{stat.value}</div>
+            <div className="text-3xl font-black italic text-foreground">{stat.value}</div>
             <p className="text-[10px] font-mono text-muted-foreground mt-1 uppercase tracking-tight">{stat.description}</p>
           </CardContent>
         </Card>

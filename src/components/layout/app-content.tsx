@@ -1,4 +1,3 @@
-
 'use client';
 
 import { ReactNode, useState, useEffect } from 'react';
@@ -20,13 +19,10 @@ export function AppContent({ children }: { children: ReactNode }) {
   const [theme, setTheme] = useState<'light' | 'dark'>('dark');
 
   useEffect(() => {
-    const savedTheme = localStorage.getItem('stride-theme') as 'light' | 'dark';
-    if (savedTheme) {
-      setTheme(savedTheme);
-      document.documentElement.classList.toggle('dark', savedTheme === 'dark');
-    } else {
-      document.documentElement.classList.add('dark');
-    }
+    const savedTheme = localStorage.getItem('stride-theme') as 'light' | 'dark' | null;
+    const initialTheme = savedTheme || 'dark';
+    setTheme(initialTheme);
+    document.documentElement.classList.toggle('dark', initialTheme === 'dark');
   }, []);
 
   const toggleTheme = () => {
@@ -38,6 +34,10 @@ export function AppContent({ children }: { children: ReactNode }) {
 
   const handleLogin = async () => {
     const provider = new GoogleAuthProvider();
+    provider.setCustomParameters({
+      prompt: 'select_account'
+    });
+    
     try {
       const result = await signInWithPopup(auth, provider);
       const authUser = result.user;
@@ -61,6 +61,7 @@ export function AppContent({ children }: { children: ReactNode }) {
         description: `Welcome back, ${authUser.displayName}`,
       });
     } catch (error: any) {
+      console.error("Login failed:", error);
       toast({
         variant: "destructive",
         title: "Login Failed",
@@ -101,17 +102,17 @@ export function AppContent({ children }: { children: ReactNode }) {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div className="futuristic-card p-8 rounded-3xl space-y-4">
               <GraduationCap className="h-10 w-10 text-primary" />
-              <h3 className="text-xl font-bold italic">ACADEMIC_EDGE</h3>
+              <h3 className="text-xl font-bold italic text-foreground">ACADEMIC_EDGE</h3>
               <p className="text-sm text-muted-foreground">Manage complex assignment cycles and project timelines with neural precision.</p>
             </div>
             <div className="futuristic-card p-8 rounded-3xl space-y-4">
               <Trophy className="h-10 w-10 text-accent" />
-              <h3 className="text-xl font-bold italic">ATHLETIC_PEAK</h3>
+              <h3 className="text-xl font-bold italic text-foreground">ATHLETIC_PEAK</h3>
               <p className="text-sm text-muted-foreground">Track training load, recovery cycles, and performance metrics in real-time.</p>
             </div>
             <div className="futuristic-card p-8 rounded-3xl space-y-4">
               <Zap className="h-10 w-10 text-amber-500" />
-              <h3 className="text-xl font-bold italic">SMART_SYNC</h3>
+              <h3 className="text-xl font-bold italic text-foreground">SMART_SYNC</h3>
               <p className="text-sm text-muted-foreground">AI-driven schedule optimization to eliminate cognitive load and maximize output.</p>
             </div>
           </div>
@@ -120,7 +121,7 @@ export function AppContent({ children }: { children: ReactNode }) {
             <Button 
               size="lg" 
               onClick={handleLogin}
-              className="bg-primary hover:bg-primary/90 text-white font-black px-12 h-16 rounded-2xl shadow-2xl shadow-primary/20 text-xl italic group"
+              className="bg-primary hover:bg-primary/90 text-primary-foreground font-black px-12 h-16 rounded-2xl shadow-2xl shadow-primary/20 text-xl italic group"
             >
               <LogIn className="mr-3 h-6 w-6 transition-transform group-hover:translate-x-1" />
               INITIALIZE GOOGLE SYNC
