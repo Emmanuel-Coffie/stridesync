@@ -36,27 +36,29 @@ export default function Home() {
   const { data: trainingSessions } = useCollection(trainingSessionsQuery);
 
   return (
-    <div className="space-y-6 md:space-y-10 animate-in fade-in duration-700">
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 border-b border-border pb-6 md:pb-10">
-        <div className="space-y-2">
+    <div className="space-y-8 md:space-y-12 animate-in fade-in duration-700">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8 border-b border-border pb-8 md:pb-12">
+        <div className="space-y-3">
           <div className="flex items-center gap-2">
-            <Badge variant="outline" className="bg-accent/10 text-accent border-accent/20 font-black italic text-[10px]">SYSTEMS ONLINE</Badge>
+            <Badge variant="outline" className="bg-accent/10 text-accent border-accent/20 font-black italic text-[10px] tracking-widest">SYSTEMS ONLINE</Badge>
           </div>
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-black italic tracking-tighter text-foreground leading-none">
+          <h1 className="text-4xl sm:text-5xl md:text-6xl font-black italic tracking-tighter text-foreground leading-none">
             WELCOME BACK, <span className="text-accent uppercase">{user?.displayName?.split(' ')[0] || 'ATHLETE'}</span>
           </h1>
-          <p className="text-sm md:text-base text-muted-foreground font-medium">Neural pathways synchronized for today's objectives.</p>
+          <p className="text-base md:text-lg text-muted-foreground font-medium max-w-xl">
+            Neural pathways synchronized. Your combined load for the current cycle is optimized for peak performance.
+          </p>
         </div>
-        <div className="flex flex-col sm:flex-row gap-3 w-full lg:w-auto">
-          <Button variant="outline" className="border-border bg-card/50 hover:bg-accent/10 h-11 md:h-12 rounded-xl px-6 flex-1 lg:flex-none" asChild>
+        <div className="flex flex-col sm:flex-row gap-4 w-full lg:w-auto">
+          <Button variant="outline" className="border-border bg-card/50 hover:bg-accent/10 h-12 md:h-14 rounded-2xl px-8 flex-1 lg:flex-none text-base font-bold italic" asChild>
             <Link href="/calendar">
-              <CalendarDays className="mr-2 h-4 w-4 text-accent" />
-              CALENDAR
+              <CalendarDays className="mr-2 h-5 w-5 text-accent" />
+              CALENDAR_FEED
             </Link>
           </Button>
-          <Button className="bg-primary hover:bg-primary/90 text-primary-foreground font-black h-11 md:h-12 rounded-xl px-6 shadow-xl shadow-primary/20 flex-1 lg:flex-none" asChild>
+          <Button className="bg-primary hover:bg-primary/90 text-primary-foreground font-black h-12 md:h-14 rounded-2xl px-8 shadow-2xl shadow-primary/20 flex-1 lg:flex-none text-base italic tracking-tight" asChild>
             <Link href="/optimize">
-              <Sparkles className="mr-2 h-4 w-4" />
+              <Sparkles className="mr-2 h-5 w-5" />
               SMART_OPTIMIZE
             </Link>
           </Button>
@@ -65,36 +67,35 @@ export default function Home() {
 
       <DashboardStats />
 
-      <div className="grid gap-6 md:gap-8 lg:grid-cols-3">
-        <div className="lg:col-span-2 space-y-6 md:space-y-8">
+      <div className="grid gap-8 lg:grid-cols-12">
+        <div className="lg:col-span-8 space-y-8">
           <PerformanceChart />
           
           <Card className="futuristic-card border-none overflow-hidden group">
-            <div className="bg-gradient-to-r from-primary/10 via-transparent to-transparent p-6 md:p-8 border-b border-border/50">
-              <div className="flex items-center gap-4">
-                <div className="bg-primary p-2.5 md:p-3 rounded-2xl shadow-lg shadow-primary/30 shrink-0">
-                  <Sparkles className="h-5 w-5 md:h-6 md:w-6 text-primary-foreground" />
+            <div className="bg-gradient-to-r from-primary/10 via-transparent to-transparent p-6 md:p-10 border-b border-border/50">
+              <div className="flex items-center gap-5">
+                <div className="bg-primary p-3 md:p-4 rounded-2xl shadow-2xl shadow-primary/30 shrink-0">
+                  <Sparkles className="h-6 w-6 md:h-7 md:w-7 text-primary-foreground" />
                 </div>
                 <div>
-                  <h3 className="text-xl md:text-2xl font-black italic text-foreground uppercase tracking-tight">CORE_INSIGHT</h3>
-                  <p className="text-[10px] md:text-xs text-muted-foreground font-mono">NEURAL ANALYSIS ENGINE</p>
+                  <h3 className="text-2xl md:text-3xl font-black italic text-foreground uppercase tracking-tight">CORE_INSIGHT</h3>
+                  <p className="text-xs text-muted-foreground font-mono tracking-[0.2em] mt-1">NEURAL ANALYSIS ENGINE</p>
                 </div>
               </div>
             </div>
-            <CardContent className="p-6 md:p-8">
-              <div className="flex flex-col sm:flex-row items-start gap-6">
-                <div className="bg-accent/10 p-3 md:p-4 rounded-2xl shrink-0 border border-accent/20">
-                  <Trophy className="h-6 w-6 md:h-8 md:w-8 text-accent" />
+            <CardContent className="p-6 md:p-10">
+              <div className="flex flex-col sm:flex-row items-start gap-8">
+                <div className="bg-accent/10 p-4 md:p-5 rounded-3xl shrink-0 border border-accent/20">
+                  <Trophy className="h-8 w-8 md:h-10 md:w-10 text-accent" />
                 </div>
-                <div>
-                  <p className="text-base md:text-lg leading-relaxed text-foreground/90 font-medium">
-                    Your current workload analysis indicates an optimal performance window. 
-                    Shift high-intensity <strong className="text-accent underline decoration-accent/30 underline-offset-4">Academic Blocks</strong> to 
-                    the morning slots to capitalize on peak neurotransmitter levels.
+                <div className="flex-1">
+                  <p className="text-lg md:text-xl leading-relaxed text-foreground/90 font-medium">
+                    Workload analysis detects an optimal <strong className="text-accent underline decoration-accent/30 underline-offset-8">Cognitive Window</strong> between 08:00 and 11:00. 
+                    Accelerate your high-intensity academic blocks to this slot to maximize retention before training fatigue.
                   </p>
-                  <Button variant="link" className="px-0 text-accent h-auto mt-4 text-sm font-black italic group-hover:gap-3 transition-all" asChild>
+                  <Button variant="link" className="px-0 text-accent h-auto mt-6 text-base font-black italic group-hover:gap-4 transition-all" asChild>
                     <Link href="/optimize" className="flex items-center">
-                      SYNCHRONIZE SCHEDULE <ArrowRight className="ml-1 h-4 w-4" />
+                      EXECUTE SYNC PROTOCOL <ArrowRight className="ml-2 h-5 w-5" />
                     </Link>
                   </Button>
                 </div>
@@ -103,54 +104,56 @@ export default function Home() {
           </Card>
         </div>
 
-        <div className="space-y-6 md:space-y-8">
+        <div className="lg:col-span-4">
           <Card className="futuristic-card border-none h-full bg-sidebar/50">
             <CardHeader className="p-6 md:p-8 pb-4">
               <div className="flex items-center justify-between mb-2">
-                <CardTitle className="text-xl font-black italic tracking-tight text-foreground uppercase">AGENDA</CardTitle>
-                <Target className="h-5 w-5 text-accent opacity-50" />
+                <CardTitle className="text-2xl font-black italic tracking-tight text-foreground uppercase">AGENDA</CardTitle>
+                <Target className="h-6 w-6 text-accent opacity-50" />
               </div>
-              <CardDescription className="font-mono text-[9px] md:text-[10px] uppercase tracking-widest text-muted-foreground">Next 72 Hour Operational Cycle</CardDescription>
+              <CardDescription className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">Current Operational Cycle</CardDescription>
             </CardHeader>
-            <CardContent className="p-4 pt-0">
-              <div className="space-y-3">
+            <CardContent className="p-4 sm:p-6 pt-0">
+              <div className="space-y-4">
                 {academicTasks?.map((task) => (
-                  <div key={task.id} className="p-4 rounded-2xl bg-background/50 border border-border/50 flex items-center justify-between hover:bg-accent/5 transition-colors cursor-pointer group">
-                    <div className="flex items-center gap-3 md:gap-4 overflow-hidden">
-                      <div className="p-2 md:p-3 rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400 shrink-0">
-                        <GraduationCap className="h-4 w-4 md:h-5 md:w-5" />
+                  <div key={task.id} className="p-5 rounded-2xl bg-background/50 border border-border/50 flex items-center justify-between hover:bg-accent/5 transition-all cursor-pointer group hover:border-accent/30">
+                    <div className="flex items-center gap-4 overflow-hidden">
+                      <div className="p-3 rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400 shrink-0">
+                        <GraduationCap className="h-5 w-5 md:h-6 md:w-6" />
                       </div>
                       <div className="overflow-hidden">
-                        <p className="text-sm font-bold text-foreground truncate group-hover:text-accent transition-colors">{task.title}</p>
-                        <p className="text-[10px] font-mono text-muted-foreground uppercase">{task.dueDate}</p>
+                        <p className="text-base font-bold text-foreground truncate group-hover:text-accent transition-colors">{task.title}</p>
+                        <p className="text-[10px] font-mono text-muted-foreground uppercase tracking-widest mt-1">{task.dueDate}</p>
                       </div>
                     </div>
-                    <Badge variant="outline" className="border-border text-[9px] font-black shrink-0 ml-2">AC</Badge>
+                    <Badge variant="outline" className="border-border text-[10px] font-black shrink-0 ml-3 bg-card/40">ACAD</Badge>
                   </div>
                 ))}
                 {trainingSessions?.map((session) => (
-                  <div key={session.id} className="p-4 rounded-2xl bg-background/50 border border-border/50 flex items-center justify-between hover:bg-accent/5 transition-colors cursor-pointer group">
-                    <div className="flex items-center gap-3 md:gap-4 overflow-hidden">
-                      <div className="p-2 md:p-3 rounded-xl bg-accent/10 text-accent shrink-0">
-                        <Dumbbell className="h-4 w-4 md:h-5 md:w-5" />
+                  <div key={session.id} className="p-5 rounded-2xl bg-background/50 border border-border/50 flex items-center justify-between hover:bg-accent/5 transition-all cursor-pointer group hover:border-accent/30">
+                    <div className="flex items-center gap-4 overflow-hidden">
+                      <div className="p-3 rounded-xl bg-accent/10 text-accent shrink-0">
+                        <Dumbbell className="h-5 w-5 md:h-6 md:w-6" />
                       </div>
                       <div className="overflow-hidden">
-                        <p className="text-sm font-bold text-foreground truncate group-hover:text-accent transition-colors">{session.title}</p>
-                        <p className="text-[10px] font-mono text-muted-foreground uppercase">{new Date(session.startTime).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</p>
+                        <p className="text-base font-bold text-foreground truncate group-hover:text-accent transition-colors">{session.title}</p>
+                        <p className="text-[10px] font-mono text-muted-foreground uppercase tracking-widest mt-1">
+                          {new Date(session.startTime).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                        </p>
                       </div>
                     </div>
-                    <Badge variant="outline" className="border-border text-[9px] font-black shrink-0 ml-2">ATH</Badge>
+                    <Badge variant="outline" className="border-border text-[10px] font-black shrink-0 ml-3 bg-card/40">ATHL</Badge>
                   </div>
                 ))}
                 {(academicTasks?.length === 0 && trainingSessions?.length === 0) && (
-                  <div className="p-12 text-center text-muted-foreground font-mono text-xs italic">
+                  <div className="py-20 text-center text-muted-foreground font-mono text-sm italic opacity-40">
                     NO ACTIVE NODES DETECTED
                   </div>
                 )}
               </div>
-              <div className="p-4 mt-2">
-                <Button variant="ghost" className="w-full text-xs font-black italic text-muted-foreground hover:text-foreground" asChild>
-                  <Link href="/academic">FULL_SYSTEM_VIEW</Link>
+              <div className="p-4 mt-4">
+                <Button variant="ghost" className="w-full text-xs font-black italic text-muted-foreground hover:text-foreground hover:bg-accent/5 rounded-xl py-6" asChild>
+                  <Link href="/academic">FULL_SYSTEM_INTERFACE</Link>
                 </Button>
               </div>
             </CardContent>

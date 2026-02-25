@@ -61,6 +61,14 @@ export function AppContent({ children }: { children: ReactNode }) {
         description: `Welcome back, ${authUser.displayName}`,
       });
     } catch (error: any) {
+      if (error.code === 'auth/popup-closed-by-user') {
+        toast({
+          title: "Login Cancelled",
+          description: "Sign-in popup was closed before completion.",
+        });
+        return;
+      }
+      
       console.error("Login failed:", error);
       toast({
         variant: "destructive",
@@ -100,17 +108,17 @@ export function AppContent({ children }: { children: ReactNode }) {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6 px-4">
-            <div className="futuristic-card p-6 md:p-8 rounded-3xl space-y-4">
+            <div className="futuristic-card p-6 md:p-8 rounded-3xl space-y-4 text-center flex flex-col items-center">
               <GraduationCap className="h-8 w-8 md:h-10 md:w-10 text-primary" />
               <h3 className="text-lg md:text-xl font-bold italic text-foreground uppercase tracking-tight">ACADEMIC_EDGE</h3>
               <p className="text-xs md:text-sm text-muted-foreground">Manage complex assignment cycles and project timelines with neural precision.</p>
             </div>
-            <div className="futuristic-card p-6 md:p-8 rounded-3xl space-y-4">
+            <div className="futuristic-card p-6 md:p-8 rounded-3xl space-y-4 text-center flex flex-col items-center">
               <Trophy className="h-8 w-8 md:h-10 md:w-10 text-accent" />
               <h3 className="text-lg md:text-xl font-bold italic text-foreground uppercase tracking-tight">ATHLETIC_PEAK</h3>
               <p className="text-xs md:text-sm text-muted-foreground">Track training load, recovery cycles, and performance metrics in real-time.</p>
             </div>
-            <div className="futuristic-card p-6 md:p-8 rounded-3xl space-y-4">
+            <div className="futuristic-card p-6 md:p-8 rounded-3xl space-y-4 text-center flex flex-col items-center">
               <Zap className="h-8 w-8 md:h-10 md:w-10 text-amber-500" />
               <h3 className="text-lg md:text-xl font-bold italic text-foreground uppercase tracking-tight">SMART_SYNC</h3>
               <p className="text-xs md:text-sm text-muted-foreground">AI-driven schedule optimization to eliminate cognitive load and maximize output.</p>
@@ -138,8 +146,8 @@ export function AppContent({ children }: { children: ReactNode }) {
   return (
     <>
       <AppSidebar theme={theme} onToggleTheme={toggleTheme} />
-      <SidebarInset>
-        <header className="sticky top-0 z-30 flex h-16 shrink-0 items-center gap-2 border-b bg-background/80 backdrop-blur-md px-4 transition-all duration-300">
+      <SidebarInset className="flex flex-col min-h-screen">
+        <header className="sticky top-0 z-30 flex h-16 shrink-0 items-center gap-2 border-b bg-background/80 backdrop-blur-md px-4 sm:px-6 transition-all duration-300">
           <SidebarTrigger className="-ml-1" />
           <div className="flex flex-1 items-center justify-between">
             <div className="flex items-center gap-2">
@@ -149,15 +157,15 @@ export function AppContent({ children }: { children: ReactNode }) {
               </span>
             </div>
             <div className="flex items-center gap-4">
-              <div className="hidden md:flex flex-col items-end mr-4">
+              <div className="hidden sm:flex flex-col items-end">
                  <span className="text-[10px] font-mono text-muted-foreground uppercase tracking-widest">Neural Status</span>
                  <span className="text-[10px] font-black text-accent uppercase">Synchronized</span>
               </div>
             </div>
           </div>
         </header>
-        <div className="flex-1 overflow-x-hidden">
-          <main className="container mx-auto px-4 py-6 md:py-8 md:px-8 max-w-7xl">
+        <div className="flex-1 overflow-x-hidden flex justify-center">
+          <main className="w-full max-w-7xl px-4 py-6 md:py-10 sm:px-6 lg:px-8">
             {children}
           </main>
         </div>
