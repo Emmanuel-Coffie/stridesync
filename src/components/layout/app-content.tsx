@@ -5,7 +5,7 @@ import { SidebarInset, SidebarTrigger } from '@/components/ui/sidebar';
 import { AppSidebar } from '@/components/layout/app-sidebar';
 import { useUser, useAuth, useFirestore } from '@/firebase';
 import { Button } from '@/components/ui/button';
-import { Zap, LogIn, Loader2, Sparkles, Trophy, GraduationCap, ShieldCheck, ArrowRight } from 'lucide-react';
+import { Zap, LogIn, Loader2, Sparkles, Trophy, GraduationCap, ShieldCheck, ArrowRight, Code } from 'lucide-react';
 import { GoogleAuthProvider, signInWithPopup } from 'firebase/auth';
 import { doc, getDoc, serverTimestamp } from 'firebase/firestore';
 import { setDocumentNonBlocking } from '@/firebase/non-blocking-updates';
@@ -166,12 +166,18 @@ export function AppContent({ children }: { children: ReactNode }) {
         </div>
 
         {/* Tactical Footer */}
-        <footer className="absolute bottom-8 w-full px-6 flex flex-col md:flex-row items-center justify-between text-[10px] font-black uppercase tracking-[0.4em] text-muted-foreground/40 max-w-7xl mx-auto">
-          <div className="mb-4 md:mb-0">STRIDESYNC v4.0 • AUTHORIZED PERSONNEL ONLY</div>
-          <div className="flex gap-8">
-            <span>DATA_SECURE</span>
-            <span>ENCRYPTED_LINK</span>
-            <span>SYSTEMS_STABLE</span>
+        <footer className="absolute bottom-8 w-full px-6 flex flex-col md:flex-row items-center justify-between gap-6 max-w-7xl mx-auto">
+          <div className="flex items-center gap-2 group">
+            <div className="h-px w-8 bg-border/50 group-hover:w-12 group-hover:bg-primary transition-all" />
+            <span className="text-[10px] font-black uppercase tracking-[0.4em] text-muted-foreground/60">
+              DEVELOPED BY <span className="text-foreground font-black group-hover:text-primary transition-colors">EMMANUEL COFFIE</span>
+            </span>
+          </div>
+          
+          <div className="flex gap-8 text-[9px] font-black uppercase tracking-[0.4em] text-muted-foreground/40">
+            <span className="flex items-center gap-2"><div className="h-1 w-1 rounded-full bg-primary" /> STRIDESYNC v4.0</span>
+            <span className="hidden sm:inline-flex items-center gap-2"><div className="h-1 w-1 rounded-full bg-accent" /> NEURAL_SECURE</span>
+            <span className="hidden sm:inline-flex items-center gap-2"><div className="h-1 w-1 rounded-full bg-primary" /> EXCELLENCE_IN_MOTION</span>
           </div>
         </footer>
       </div>
@@ -190,11 +196,9 @@ export function AppContent({ children }: { children: ReactNode }) {
                 STRIDE<span className="text-primary">SYNC</span>
               </span>
             </div>
-            <div className="flex items-center gap-6">
-               <div className="flex items-center gap-2 bg-emerald-500/5 px-3 py-1 rounded-full border border-emerald-500/20">
-                 <div className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
-                 <span className="text-[10px] font-black text-emerald-600 dark:text-emerald-400 uppercase tracking-widest hidden sm:block">LINK_STABLE</span>
-               </div>
+            <div className="flex items-center gap-2 bg-emerald-500/5 px-3 py-1 rounded-full border border-emerald-500/20">
+              <div className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
+              <span className="text-[10px] font-black text-emerald-600 dark:text-emerald-400 uppercase tracking-widest hidden sm:block">LINK_STABLE</span>
             </div>
           </div>
         </header>
