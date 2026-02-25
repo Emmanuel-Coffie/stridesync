@@ -18,8 +18,13 @@ export function AppContent({ children }: { children: ReactNode }) {
   const { toast } = useToast();
   const [theme, setTheme] = useState<'light' | 'dark'>('dark');
   const [isLoggingIn, setIsLoggingIn] = useState(false);
+  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
+    // Flag to handle hydration issues
+    setMounted(true);
+    
+    // Sync theme with local storage and document class
     const savedTheme = localStorage.getItem('stride-theme') as 'light' | 'dark' | null;
     const initialTheme = savedTheme || 'dark';
     setTheme(initialTheme);
@@ -38,6 +43,7 @@ export function AppContent({ children }: { children: ReactNode }) {
     setIsLoggingIn(true);
 
     const provider = new GoogleAuthProvider();
+    // Force account selection to resolve common popup issues in hosted environments
     provider.setCustomParameters({ prompt: 'select_account' });
     
     try {
@@ -59,21 +65,21 @@ export function AppContent({ children }: { children: ReactNode }) {
       }
 
       toast({
-        title: "Welcome back",
+        title: "Link Established",
         description: `Successfully signed in as ${authUser.displayName}`,
       });
     } catch (error: any) {
       if (error.code === 'auth/popup-closed-by-user') {
         toast({
-          title: "Sign-in interrupted",
-          description: "The authentication window was closed. Please try again.",
+          title: "Connection Interrupted",
+          description: "Sign-in popup closed. Ensure popups are allowed for this domain.",
           variant: "destructive"
         });
       } else {
         toast({
           variant: "destructive",
-          title: "Authentication Error",
-          description: error.message || "Failed to sign in. Please check your connection.",
+          title: "Neural Link Error",
+          description: error.message || "Authentication failed. Please check your connection.",
         });
       }
     } finally {
@@ -81,7 +87,9 @@ export function AppContent({ children }: { children: ReactNode }) {
     }
   };
 
-  if (isUserLoading) {
+  // Prevent hydration mismatch: the server always renders the loading state
+  // and the client will match it until the mounted effect runs.
+  if (!mounted || isUserLoading) {
     return (
       <div className="flex flex-col items-center justify-center min-h-screen bg-background">
         <Loader2 className="h-10 w-10 text-primary animate-spin" />
@@ -132,7 +140,7 @@ export function AppContent({ children }: { children: ReactNode }) {
                 <div className="p-3 rounded-2xl bg-primary/5 w-fit group-hover:bg-primary/10 transition-colors">
                   <feature.icon className="h-6 w-6 text-primary" />
                 </div>
-                <h3 className="font-black text-lg tracking-tight uppercase italic">{feature.title}</h3>
+                <h3 className="font-black text-lg tracking-tight uppercase italic text-foreground">{feature.title}</h3>
                 <p className="text-sm text-muted-foreground leading-relaxed font-medium">{feature.desc}</p>
               </div>
             ))}

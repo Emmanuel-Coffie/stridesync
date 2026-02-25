@@ -7,7 +7,6 @@ import { Input } from "@/components/ui/input"
 import { Card, CardHeader } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { Checkbox } from "@/checkbox"
 import { useUser, useFirestore, useCollection, useMemoFirebase } from "@/firebase"
 import { collection, query, orderBy, serverTimestamp, doc } from "firebase/firestore"
 import { addDocumentNonBlocking, updateDocumentNonBlocking, deleteDocumentNonBlocking } from "@/firebase/non-blocking-updates"
@@ -73,7 +72,7 @@ export default function AcademicTasks() {
     <div className="space-y-6 md:space-y-8 animate-in slide-in-from-bottom-4 duration-500">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div className="space-y-1">
-          <h1 className="text-3xl md:text-4xl font-black font-headline text-foreground tracking-tight flex items-center gap-3 italic">
+          <h1 className="text-3xl md:text-4xl font-black text-foreground tracking-tight flex items-center gap-3 italic">
             <GraduationCap className="h-8 w-8 md:h-10 md:w-10 text-accent shrink-0" />
             ACADEMIC <span className="text-accent">MANAGER</span>
           </h1>
