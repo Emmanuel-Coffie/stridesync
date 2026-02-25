@@ -93,104 +93,111 @@ export function AppContent({ children }: { children: ReactNode }) {
 
   if (!user) {
     return (
-      <div className="min-h-screen bg-background relative overflow-hidden flex flex-col items-center justify-center p-6 text-center">
+      <div className="min-h-screen bg-background relative overflow-hidden flex flex-col items-center justify-center px-4 md:px-10 text-center">
         {/* Decorative background elements */}
-        <div className="absolute inset-0 hero-gradient pointer-events-none opacity-50" />
-        <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-primary/5 blur-[120px] rounded-full" />
-        <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-accent/5 blur-[120px] rounded-full" />
+        <div className="absolute inset-0 hero-gradient pointer-events-none opacity-40" />
+        <div className="absolute top-[-15%] left-[-5%] w-[50%] h-[50%] bg-primary/10 blur-[150px] rounded-full" />
+        <div className="absolute bottom-[-15%] right-[-5%] w-[50%] h-[50%] bg-accent/10 blur-[150px] rounded-full" />
         
-        <div className="max-w-7xl w-full space-y-12 relative z-10 animate-slow-fade py-12">
+        <div className="max-w-7xl w-full flex flex-col items-center space-y-8 relative z-10 animate-slow-fade">
           {/* Logo Brand Mark */}
-          <div className="flex justify-center mb-8">
-            <div className="bg-primary/10 p-5 rounded-[2rem] shadow-2xl shadow-primary/20 backdrop-blur-md border border-primary/20">
-              <Zap className="h-12 w-12 text-primary" />
+          <div className="flex justify-center">
+            <div className="bg-primary/10 p-4 rounded-[1.5rem] shadow-xl shadow-primary/10 backdrop-blur-md border border-primary/20">
+              <Zap className="h-10 w-10 text-primary" />
             </div>
           </div>
 
-          {/* Meaningful Hero Section */}
-          <div className="space-y-6 max-w-5xl mx-auto">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-muted border border-border text-[11px] font-black tracking-[0.3em] text-muted-foreground uppercase mb-4">
-              <ShieldCheck className="h-3.5 w-3.5 text-accent" /> Secure Athlete Access
+          {/* Hero Section */}
+          <div className="space-y-4 max-w-5xl">
+            <div className="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-muted/50 border border-border text-[10px] font-black tracking-[0.3em] text-muted-foreground uppercase">
+              <ShieldCheck className="h-3 w-3 text-accent" /> Secure Athlete Access
             </div>
-            <h1 className="text-6xl md:text-9xl font-black tracking-tighter text-foreground leading-[0.85] text-center">
+            <h1 className="text-5xl md:text-8xl font-black tracking-tighter text-foreground leading-[0.9] text-center">
               EXCELLENCE IN <span className="text-primary italic">MOTION.</span>
             </h1>
-            <p className="text-xl md:text-3xl text-muted-foreground max-w-3xl mx-auto font-medium leading-relaxed tracking-tight mt-8">
-              The high-performance command center for elite student-athletes. Synchronize your course load and training cycles with tactical precision.
+            <p className="text-lg md:text-2xl text-muted-foreground max-w-2xl mx-auto font-medium leading-tight tracking-tight mt-4">
+              Synchronize your academic load and training cycles with the ultimate command center for elite student-athletes.
             </p>
           </div>
 
-          {/* Tactical Login Section */}
-          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center pt-8">
+          {/* Google Sign In Button */}
+          <div className="flex flex-col gap-4 justify-center items-center">
             <Button 
               size="lg" 
               onClick={handleLogin}
               disabled={isLoggingIn}
-              className="h-20 px-12 rounded-full bg-primary text-primary-foreground font-black text-2xl hover:scale-105 transition-all shadow-2xl shadow-primary/30 group"
+              className="h-16 px-10 rounded-full bg-foreground text-background font-black text-xl hover:scale-105 transition-all shadow-2xl shadow-foreground/20 group relative overflow-hidden"
             >
-              {isLoggingIn ? <Loader2 className="mr-3 h-7 w-7 animate-spin" /> : <LogIn className="mr-3 h-7 w-7" />}
-              INITIALIZE NEURAL LINK
-              <ArrowRight className="ml-3 h-6 w-6 opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all" />
+              {isLoggingIn ? (
+                <Loader2 className="mr-3 h-6 w-6 animate-spin" />
+              ) : (
+                <svg className="mr-3 h-5 w-5 fill-current" viewBox="0 0 24 24">
+                  <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
+                  <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
+                  <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" />
+                  <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" />
+                </svg>
+              )}
+              CONTINUE WITH GOOGLE
+              <ArrowRight className="ml-3 h-5 w-5 opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all" />
             </Button>
+            <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest opacity-60">Initialize Neural Link to synchronize profile</p>
           </div>
 
-          {/* Pillars of Performance Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 pt-24">
+          {/* Feature Pillars */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 w-full pt-4">
             {[
               { 
                 icon: GraduationCap, 
                 title: "ACADEMIC EDGE", 
-                desc: "Master your complex course load. Track assignments, projects, and study sessions in sync with your athletic calendar." 
+                desc: "Master your complex course load. Track assignments in sync with your athletic calendar." 
               },
               { 
                 icon: Trophy, 
                 title: "ATHLETIC PEAK", 
-                desc: "Optimize your high-intensity training. Log sessions, monitor recovery, and never miss a practice or match." 
+                desc: "Optimize high-intensity training. Log sessions and monitor recovery cycles." 
               },
               { 
                 icon: Sparkles, 
                 title: "NEURAL SYNC", 
-                desc: "AI-driven scheduling calibrated for peak human performance. Balance your duality as a student and an athlete." 
+                desc: "AI-driven scheduling calibrated for peak performance. Balance your duality." 
               }
             ].map((feature, i) => (
-              <div key={i} className="p-10 rounded-[3rem] bg-card/40 backdrop-blur-3xl border border-white/5 text-left space-y-6 hover:border-primary/40 transition-all group relative overflow-hidden">
-                <div className="absolute top-0 right-0 w-40 h-40 bg-primary/5 blur-3xl -mr-20 -mt-20 group-hover:bg-primary/10 transition-colors" />
-                <div className="p-5 rounded-3xl bg-primary/5 w-fit group-hover:bg-primary/10 transition-colors border border-primary/10">
-                  <feature.icon className="h-8 w-8 text-primary" />
+              <div key={i} className="p-6 rounded-[2rem] bg-card/30 backdrop-blur-2xl border border-white/5 text-left space-y-4 hover:border-primary/30 transition-all group relative overflow-hidden">
+                <div className="p-3.5 rounded-2xl bg-primary/5 w-fit border border-primary/10">
+                  <feature.icon className="h-6 w-6 text-primary" />
                 </div>
-                <h3 className="font-black text-2xl tracking-tight uppercase italic text-foreground">{feature.title}</h3>
-                <p className="text-base text-muted-foreground leading-relaxed font-medium">{feature.desc}</p>
+                <h3 className="font-black text-xl tracking-tight uppercase italic text-foreground">{feature.title}</h3>
+                <p className="text-xs text-muted-foreground leading-relaxed font-medium">{feature.desc}</p>
               </div>
             ))}
           </div>
         </div>
 
-        {/* Tactical Neatly Arranged Footer */}
-        <footer className="w-full mt-auto px-10 py-10 border-t border-border/40 bg-background/50 backdrop-blur-md">
-          <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8">
-            <div className="flex flex-col items-center md:items-start gap-2 group">
-              <span className="text-[10px] font-black uppercase tracking-[0.5em] text-muted-foreground/40 mb-1">Architect & Lead Developer</span>
-              <div className="flex items-center gap-4">
-                <div className="h-px w-12 bg-primary/30 group-hover:w-20 group-hover:bg-primary transition-all duration-500" />
-                <span className="text-lg font-black uppercase tracking-tight text-foreground group-hover:text-primary transition-colors italic">
+        {/* Tactical Footer */}
+        <footer className="w-full mt-auto px-6 py-8 border-t border-border/20 bg-background/50 backdrop-blur-md">
+          <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+            <div className="flex flex-col items-center md:items-start gap-1">
+              <span className="text-[9px] font-black uppercase tracking-[0.4em] text-muted-foreground/50 mb-0.5">Architect & Lead Developer</span>
+              <div className="flex items-center gap-3">
+                <div className="h-px w-10 bg-primary/30" />
+                <span className="text-base font-black uppercase tracking-tight text-foreground italic">
                   Emmanuel Coffie
                 </span>
               </div>
             </div>
             
-            <div className="flex flex-wrap justify-center gap-x-12 gap-y-4">
-              <div className="flex items-center gap-3">
-                <div className="h-2 w-2 rounded-full bg-primary animate-pulse shadow-[0_0_8px_rgba(var(--primary),0.5)]" />
-                <span className="text-[11px] font-bold uppercase tracking-[0.3em] text-muted-foreground/60">STRIDESYNC v4.2</span>
-              </div>
-              <div className="flex items-center gap-3">
-                <div className="h-2 w-2 rounded-full bg-accent" />
-                <span className="text-[11px] font-bold uppercase tracking-[0.3em] text-muted-foreground/60">NEURAL_SECURE</span>
-              </div>
-              <div className="flex items-center gap-3">
-                <div className="h-2 w-2 rounded-full bg-emerald-500" />
-                <span className="text-[11px] font-bold uppercase tracking-[0.3em] text-muted-foreground/60">SYSTEM_OPTIMAL</span>
-              </div>
+            <div className="flex flex-wrap justify-center gap-x-8 gap-y-2">
+              {[
+                { label: 'STRIDESYNC v4.5', color: 'bg-primary' },
+                { label: 'NEURAL_SECURE', color: 'bg-accent' },
+                { label: 'SYSTEM_OPTIMAL', color: 'bg-emerald-500' }
+              ].map((status, i) => (
+                <div key={i} className="flex items-center gap-2">
+                  <div className={`h-1.5 w-1.5 rounded-full ${status.color} ${i === 0 ? 'animate-pulse' : ''}`} />
+                  <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground/60">{status.label}</span>
+                </div>
+              ))}
             </div>
           </div>
         </footer>
