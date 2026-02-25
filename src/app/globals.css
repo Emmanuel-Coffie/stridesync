@@ -5,6 +5,37 @@
 
 @layer base {
   :root {
+    --background: 210 40% 98%;
+    --foreground: 222 47% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+    --primary: 221 83% 53%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 222 47% 11%;
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 16% 47%;
+    --accent: 184 100% 40%;
+    --accent-foreground: 222 47% 11%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 221 83% 53%;
+    --radius: 1rem;
+    --sidebar-background: 210 40% 98%;
+    --sidebar-foreground: 215 16% 47%;
+    --sidebar-primary: 221 83% 53%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 210 40% 94%;
+    --sidebar-accent-foreground: 221 83% 53%;
+    --sidebar-border: 214 32% 91%;
+    --sidebar-ring: 221 83% 53%;
+  }
+
+  .dark {
     --background: 230 25% 6%;
     --foreground: 210 40% 98%;
     --card: 230 25% 10%;
@@ -24,7 +55,6 @@
     --border: 230 20% 20%;
     --input: 230 20% 20%;
     --ring: 220 100% 60%;
-    --radius: 1rem;
     --sidebar-background: 230 25% 4%;
     --sidebar-foreground: 215 20% 65%;
     --sidebar-primary: 220 100% 60%;
@@ -41,15 +71,16 @@
     @apply border-border;
   }
   body {
-    @apply bg-background text-foreground font-body antialiased;
-    background-image: 
-      radial-gradient(at 0% 0%, hsla(220, 100%, 15%, 0.15) 0px, transparent 50%),
-      radial-gradient(at 100% 100%, hsla(184, 100%, 15%, 0.1) 0px, transparent 50%);
+    @apply bg-background text-foreground font-body antialiased transition-colors duration-300;
   }
 }
 
 .futuristic-card {
-  @apply bg-card/50 backdrop-blur-xl border border-white/5 shadow-[0_0_20px_rgba(0,0,0,0.3)];
+  @apply bg-card/40 backdrop-blur-xl border border-border shadow-[0_0_20px_rgba(0,0,0,0.1)];
+}
+
+.dark .futuristic-card {
+  @apply bg-card/50 shadow-[0_0_20px_rgba(0,0,0,0.3)];
 }
 
 .neon-glow {
@@ -57,5 +88,17 @@
 }
 
 .glass-panel {
-  @apply bg-white/5 backdrop-blur-md border border-white/10;
+  @apply bg-background/50 backdrop-blur-md border border-border;
+}
+
+.bg-mesh {
+  background-image: 
+    radial-gradient(at 0% 0%, hsla(220, 100%, 15%, 0.1) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, hsla(184, 100%, 15%, 0.1) 0px, transparent 50%);
+}
+
+.dark .bg-mesh {
+  background-image: 
+    radial-gradient(at 0% 0%, hsla(220, 100%, 15%, 0.15) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, hsla(184, 100%, 15%, 0.1) 0px, transparent 50%);
 }

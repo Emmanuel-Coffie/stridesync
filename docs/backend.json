@@ -1,18 +1,19 @@
+
 {
   "entities": {
     "UserProfile": {
       "$schema": "http://json-schema.org/draft-07/schema#",
       "title": "UserProfile",
       "type": "object",
-      "description": "Represents a student-athlete's personal profile and preferences within the StrideSync application. This entity is linked to an external authentication system which handles Google and Apple account logins.",
+      "description": "Represents a student-athlete's personal profile and preferences within the StrideSync application.",
       "properties": {
         "id": {
           "type": "string",
-          "description": "Unique identifier for the UserProfile entity. This ID serves as the link to the authenticated user from an external authentication system."
+          "description": "Unique identifier for the UserProfile entity (Firebase UID)."
         },
         "email": {
           "type": "string",
-          "description": "The user's email address, primarily for communication and identification purposes. This is not used for direct authentication by StrideSync, but is typically provided by the external authentication provider.",
+          "description": "The user's email address.",
           "format": "email"
         },
         "firstName": {
@@ -25,19 +26,11 @@
         },
         "academicInstitution": {
           "type": "string",
-          "description": "The name of the academic institution (e.g., university, college) the student-athlete attends. (Optional)"
+          "description": "The name of the academic institution."
         },
         "sport": {
           "type": "string",
-          "description": "The primary sport in which the student-athlete participates. (Optional)"
-        },
-        "academicGoals": {
-          "type": "string",
-          "description": "A free-text description of the student-athlete's academic goals or aspirations, intended to inform the Smart Schedule Optimizer for personalized suggestions. (Optional)"
-        },
-        "athleticGoals": {
-          "type": "string",
-          "description": "A free-text description of the student-athlete's athletic goals or aspirations, intended to inform the Smart Schedule Optimizer for personalized suggestions. (Optional)"
+          "description": "The primary sport."
         },
         "createdAt": {
           "type": "string",
@@ -60,171 +53,32 @@
       ]
     },
     "AcademicTask": {
-      "$schema": "http://json-schema.org/draft-07/schema#",
       "title": "AcademicTask",
       "type": "object",
-      "description": "Represents an academic assignment, project, study session, or deadline that a student-athlete needs to manage.",
       "properties": {
-        "id": {
-          "type": "string",
-          "description": "Unique identifier for the AcademicTask entity."
-        },
-        "userId": {
-          "type": "string",
-          "description": "Reference to the UserProfile this academic task belongs to. (Relationship: UserProfile 1:N AcademicTask)"
-        },
-        "title": {
-          "type": "string",
-          "description": "The title or short name of the academic task (e.g., 'Calculus Homework', 'History Essay Draft')."
-        },
-        "description": {
-          "type": "string",
-          "description": "A detailed description of the academic task, including instructions or specific requirements. (Optional)"
-        },
-        "dueDate": {
-          "type": "string",
-          "description": "The deadline date and time for completing the academic task.",
-          "format": "date-time"
-        },
-        "priority": {
-          "type": "string",
-          "description": "The priority level of the academic task, influencing scheduling and attention.",
-          "items": {
-            "type": "string"
-          }
-        },
-        "status": {
-          "type": "string",
-          "description": "The current completion status of the academic task.",
-          "items": {
-            "type": "string"
-          }
-        },
-        "category": {
-          "type": "string",
-          "description": "The type or category of the academic task (e.g., assignment, project, exam preparation).",
-          "items": {
-            "type": "string"
-          }
-        },
-        "estimatedEffortMinutes": {
-          "type": "number",
-          "description": "Estimated time in minutes required to complete the academic task. Used by the Smart Schedule Optimizer. (Optional)"
-        },
-        "completionDate": {
-          "type": "string",
-          "description": "The date and time when the academic task was actually completed. Null if not yet completed. (Optional)",
-          "format": "date-time"
-        },
-        "createdAt": {
-          "type": "string",
-          "description": "Timestamp indicating when this academic task was created.",
-          "format": "date-time"
-        },
-        "updatedAt": {
-          "type": "string",
-          "description": "Timestamp indicating when this academic task was last updated.",
-          "format": "date-time"
-        }
-      },
-      "required": [
-        "id",
-        "userId",
-        "title",
-        "dueDate",
-        "priority",
-        "status",
-        "category",
-        "createdAt",
-        "updatedAt"
-      ]
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "dueDate": { "type": "string", "format": "date-time" },
+        "priority": { "type": "string" },
+        "status": { "type": "string" }
+      }
     },
     "AthleticTrainingSession": {
-      "$schema": "http://json-schema.org/draft-07/schema#",
       "title": "AthleticTrainingSession",
       "type": "object",
-      "description": "Represents a scheduled or completed athletic training session, game, or recovery period for a student-athlete.",
       "properties": {
-        "id": {
-          "type": "string",
-          "description": "Unique identifier for the AthleticTrainingSession entity."
-        },
-        "userId": {
-          "type": "string",
-          "description": "Reference to the UserProfile this training session belongs to. (Relationship: UserProfile 1:N AthleticTrainingSession)"
-        },
-        "title": {
-          "type": "string",
-          "description": "The title or short name of the athletic activity (e.g., 'Morning Run', 'Team Practice', 'Game vs. Rival')."
-        },
-        "description": {
-          "type": "string",
-          "description": "A detailed description of the training session or activity, including specific drills or goals. (Optional)"
-        },
-        "sessionType": {
-          "type": "string",
-          "description": "The classification of the athletic activity (e.g., practice, game, recovery).",
-          "items": {
-            "type": "string"
-          }
-        },
-        "startTime": {
-          "type": "string",
-          "description": "The scheduled start date and time of the training session.",
-          "format": "date-time"
-        },
-        "endTime": {
-          "type": "string",
-          "description": "The scheduled end date and time of the training session.",
-          "format": "date-time"
-        },
-        "location": {
-          "type": "string",
-          "description": "The physical location where the training session will take place. (Optional)"
-        },
-        "notes": {
-          "type": "string",
-          "description": "User's personal notes or reflections about the session, including performance insights or how they felt. (Optional)"
-        },
-        "status": {
-          "type": "string",
-          "description": "The current state of the athletic training session (e.g., scheduled, completed, missed).",
-          "items": {
-            "type": "string"
-          }
-        },
-        "performanceRating": {
-          "type": "number",
-          "description": "A numerical rating (e.g., 1-5 scale) reflecting the user's perception of their performance or effort during a completed session. (Optional, only applicable if status is 'Completed')"
-        },
-        "createdAt": {
-          "type": "string",
-          "description": "Timestamp indicating when this athletic training session was created.",
-          "format": "date-time"
-        },
-        "updatedAt": {
-          "type": "string",
-          "description": "Timestamp indicating when this athletic training session was last updated.",
-          "format": "date-time"
-        }
-      },
-      "required": [
-        "id",
-        "userId",
-        "title",
-        "sessionType",
-        "startTime",
-        "endTime",
-        "status",
-        "createdAt",
-        "updatedAt"
-      ]
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "startTime": { "type": "string", "format": "date-time" },
+        "endTime": { "type": "string", "format": "date-time" }
+      }
     }
   },
   "auth": {
     "providers": [
-      "password",
-      "anonymous"
+      "google.com"
     ]
   },
   "firestore": {
@@ -233,59 +87,26 @@
         "path": "/users/{userId}",
         "definition": {
           "entityName": "UserProfile",
-          "schema": {
-            "$ref": "#/backend/entities/UserProfile"
-          },
-          "description": "Stores the personal profile for each student-athlete. The document ID (`userId`) must match the authenticated user's UID. This collection is for private user data.",
-          "params": [
-            {
-              "name": "userId",
-              "description": "The unique identifier of the user, corresponding to Firebase Authentication's UID."
-            }
-          ]
+          "schema": { "$ref": "#/backend/entities/UserProfile" },
+          "description": "Stores personal profiles."
         }
       },
       {
         "path": "/users/{userId}/academicTasks/{academicTaskId}",
         "definition": {
           "entityName": "AcademicTask",
-          "schema": {
-            "$ref": "#/backend/entities/AcademicTask"
-          },
-          "description": "Stores individual academic tasks for a specific user. Each document includes 'userId' to explicitly link it to the owner, ensuring authorization independence.",
-          "params": [
-            {
-              "name": "userId",
-              "description": "The unique identifier of the user who owns this academic task."
-            },
-            {
-              "name": "academicTaskId",
-              "description": "The unique identifier for a specific academic task."
-            }
-          ]
+          "schema": { "$ref": "#/backend/entities/AcademicTask" },
+          "description": "Stores academic tasks."
         }
       },
       {
         "path": "/users/{userId}/athleticTrainingSessions/{athleticTrainingSessionId}",
         "definition": {
           "entityName": "AthleticTrainingSession",
-          "schema": {
-            "$ref": "#/backend/entities/AthleticTrainingSession"
-          },
-          "description": "Stores individual athletic training sessions for a specific user. Each document includes 'userId' to explicitly link it to the owner, ensuring authorization independence.",
-          "params": [
-            {
-              "name": "userId",
-              "description": "The unique identifier of the user who owns this athletic training session."
-            },
-            {
-              "name": "athleticTrainingSessionId",
-              "description": "The unique identifier for a specific athletic training session."
-            }
-          ]
+          "schema": { "$ref": "#/backend/entities/AthleticTrainingSession" },
+          "description": "Stores training sessions."
         }
       }
-    ],
-    "reasoning": "The Firestore structure for StrideSync is designed around a user-centric, hierarchical model to ensure robust security, scalability, and debuggability. All core entities (`UserProfile`, `AcademicTask`, `AthleticTrainingSession`) are primarily owned and accessed by a single user, aligning perfectly with a path-based authorization strategy.\n\n**Authorization Independence:** This design critically achieves Authorization Independence by structuring all user-specific data as subcollections under a dedicated user document. \n- The `UserProfile` entity is stored directly at `/users/{userId}`. The `userId` in this path *is* the authenticated user's UID (`request.auth.uid`). This means access to a user's profile is directly tied to their authentication token, eliminating any need for `get()` calls to verify ownership.\n- For `AcademicTask` and `AthleticTrainingSession` entities, they are stored in subcollections like `/users/{userId}/academicTasks/{academicTaskId}` and `/users/{userId}/athleticTrainingSessions/{athleticTrainingSessionId}`. In these paths, the `userId` wildcard directly exposes the owner's ID. Security rules can then simply compare `request.auth.uid` against this `userId` from the path. Furthermore, both `AcademicTask` and `AthleticTrainingSession` entities explicitly include a `userId` field in their document data. While the `userId` in the path is sufficient for authorization, including it in the document (`resource.data.userId`) provides an additional layer of data integrity and allows for even simpler rules like `request.auth.uid == resource.data.userId`, entirely avoiding any `get()` operations and supporting atomic batch/transactional writes.\n\n**QAPs (Query as Authorization Policies):** The structure inherently supports Query as Authorization Policies (QAPs) for secure `list` operations.\n- By segmenting data under `/users/{userId}/academicTasks` and `/users/{userId}/athleticTrainingSessions`, any `list` query issued by a client for these collections will implicitly be scoped to the currently authenticated user's `userId`. The security rules will only permit reads if `request.auth.uid` matches the `userId` present in the path. This means a user can only query and retrieve their own academic tasks and athletic sessions. Attempts to query another user's subcollection will fail at the rule level, enforcing data segregation without requiring complex filtering logic in the rules themselves.\n\nThis hierarchical, user-owned data model simplifies security rules significantly, making them explicit (e.g., `allow read, write: if request.auth.uid == userId;`), easily debuggable, and performant by avoiding costly `get()` operations."
+    ]
   }
 }
