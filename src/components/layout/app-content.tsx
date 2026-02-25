@@ -5,7 +5,7 @@ import { SidebarInset, SidebarTrigger } from '@/components/ui/sidebar';
 import { AppSidebar } from '@/components/layout/app-sidebar';
 import { useUser, useAuth, useFirestore } from '@/firebase';
 import { Button } from '@/components/ui/button';
-import { Zap, LogIn, Loader2, Sparkles, Trophy, GraduationCap, ShieldCheck, ArrowRight, Code } from 'lucide-react';
+import { Zap, LogIn, Loader2, Sparkles, Trophy, GraduationCap, ShieldCheck, ArrowRight } from 'lucide-react';
 import { GoogleAuthProvider, signInWithPopup } from 'firebase/auth';
 import { doc, getDoc, serverTimestamp } from 'firebase/firestore';
 import { setDocumentNonBlocking } from '@/firebase/non-blocking-updates';
@@ -99,23 +99,23 @@ export function AppContent({ children }: { children: ReactNode }) {
         <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-primary/5 blur-[120px] rounded-full" />
         <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-accent/5 blur-[120px] rounded-full" />
         
-        <div className="max-w-4xl w-full space-y-12 relative z-10 animate-slow-fade">
+        <div className="max-w-7xl w-full space-y-12 relative z-10 animate-slow-fade py-12">
           {/* Logo Brand Mark */}
           <div className="flex justify-center mb-8">
-            <div className="bg-primary/10 p-4 rounded-3xl shadow-2xl shadow-primary/20 backdrop-blur-md border border-primary/20">
-              <Zap className="h-10 w-10 text-primary" />
+            <div className="bg-primary/10 p-5 rounded-[2rem] shadow-2xl shadow-primary/20 backdrop-blur-md border border-primary/20">
+              <Zap className="h-12 w-12 text-primary" />
             </div>
           </div>
 
           {/* Meaningful Hero Section */}
-          <div className="space-y-6">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-muted border border-border text-[10px] font-bold tracking-[0.2em] text-muted-foreground uppercase mb-4">
-              <ShieldCheck className="h-3 w-3 text-accent" /> Secure Athlete Access
+          <div className="space-y-6 max-w-5xl mx-auto">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-muted border border-border text-[11px] font-black tracking-[0.3em] text-muted-foreground uppercase mb-4">
+              <ShieldCheck className="h-3.5 w-3.5 text-accent" /> Secure Athlete Access
             </div>
-            <h1 className="text-5xl md:text-8xl font-black tracking-tighter text-foreground leading-[0.9] text-center">
+            <h1 className="text-6xl md:text-9xl font-black tracking-tighter text-foreground leading-[0.85] text-center">
               EXCELLENCE IN <span className="text-primary italic">MOTION.</span>
             </h1>
-            <p className="text-lg md:text-2xl text-muted-foreground max-w-2xl mx-auto font-medium leading-relaxed tracking-tight">
+            <p className="text-xl md:text-3xl text-muted-foreground max-w-3xl mx-auto font-medium leading-relaxed tracking-tight mt-8">
               The high-performance command center for elite student-athletes. Synchronize your course load and training cycles with tactical precision.
             </p>
           </div>
@@ -126,16 +126,16 @@ export function AppContent({ children }: { children: ReactNode }) {
               size="lg" 
               onClick={handleLogin}
               disabled={isLoggingIn}
-              className="h-16 px-10 rounded-full bg-primary text-primary-foreground font-black text-xl hover:scale-105 transition-all shadow-2xl shadow-primary/30 group"
+              className="h-20 px-12 rounded-full bg-primary text-primary-foreground font-black text-2xl hover:scale-105 transition-all shadow-2xl shadow-primary/30 group"
             >
-              {isLoggingIn ? <Loader2 className="mr-3 h-6 w-6 animate-spin" /> : <LogIn className="mr-3 h-6 w-6" />}
+              {isLoggingIn ? <Loader2 className="mr-3 h-7 w-7 animate-spin" /> : <LogIn className="mr-3 h-7 w-7" />}
               INITIALIZE NEURAL LINK
-              <ArrowRight className="ml-2 h-5 w-5 opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all" />
+              <ArrowRight className="ml-3 h-6 w-6 opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all" />
             </Button>
           </div>
 
           {/* Pillars of Performance Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 pt-20">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 pt-24">
             {[
               { 
                 icon: GraduationCap, 
@@ -153,31 +153,45 @@ export function AppContent({ children }: { children: ReactNode }) {
                 desc: "AI-driven scheduling calibrated for peak human performance. Balance your duality as a student and an athlete." 
               }
             ].map((feature, i) => (
-              <div key={i} className="p-8 rounded-[2.5rem] bg-card/30 backdrop-blur-2xl border border-white/5 text-left space-y-4 hover:border-primary/40 transition-all group relative overflow-hidden">
-                <div className="absolute top-0 right-0 w-32 h-32 bg-primary/5 blur-3xl -mr-16 -mt-16 group-hover:bg-primary/10 transition-colors" />
-                <div className="p-4 rounded-2xl bg-primary/5 w-fit group-hover:bg-primary/10 transition-colors border border-primary/10">
-                  <feature.icon className="h-6 w-6 text-primary" />
+              <div key={i} className="p-10 rounded-[3rem] bg-card/40 backdrop-blur-3xl border border-white/5 text-left space-y-6 hover:border-primary/40 transition-all group relative overflow-hidden">
+                <div className="absolute top-0 right-0 w-40 h-40 bg-primary/5 blur-3xl -mr-20 -mt-20 group-hover:bg-primary/10 transition-colors" />
+                <div className="p-5 rounded-3xl bg-primary/5 w-fit group-hover:bg-primary/10 transition-colors border border-primary/10">
+                  <feature.icon className="h-8 w-8 text-primary" />
                 </div>
-                <h3 className="font-black text-xl tracking-tight uppercase italic text-foreground">{feature.title}</h3>
-                <p className="text-sm text-muted-foreground leading-relaxed font-medium">{feature.desc}</p>
+                <h3 className="font-black text-2xl tracking-tight uppercase italic text-foreground">{feature.title}</h3>
+                <p className="text-base text-muted-foreground leading-relaxed font-medium">{feature.desc}</p>
               </div>
             ))}
           </div>
         </div>
 
-        {/* Tactical Footer */}
-        <footer className="absolute bottom-8 w-full px-6 flex flex-col md:flex-row items-center justify-between gap-6 max-w-7xl mx-auto">
-          <div className="flex items-center gap-2 group">
-            <div className="h-px w-8 bg-border/50 group-hover:w-12 group-hover:bg-primary transition-all" />
-            <span className="text-[10px] font-black uppercase tracking-[0.4em] text-muted-foreground/60">
-              DEVELOPED BY <span className="text-foreground font-black group-hover:text-primary transition-colors">EMMANUEL COFFIE</span>
-            </span>
-          </div>
-          
-          <div className="flex gap-8 text-[9px] font-black uppercase tracking-[0.4em] text-muted-foreground/40">
-            <span className="flex items-center gap-2"><div className="h-1 w-1 rounded-full bg-primary" /> STRIDESYNC v4.0</span>
-            <span className="hidden sm:inline-flex items-center gap-2"><div className="h-1 w-1 rounded-full bg-accent" /> NEURAL_SECURE</span>
-            <span className="hidden sm:inline-flex items-center gap-2"><div className="h-1 w-1 rounded-full bg-primary" /> EXCELLENCE_IN_MOTION</span>
+        {/* Tactical Neatly Arranged Footer */}
+        <footer className="w-full mt-auto px-10 py-10 border-t border-border/40 bg-background/50 backdrop-blur-md">
+          <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8">
+            <div className="flex flex-col items-center md:items-start gap-2 group">
+              <span className="text-[10px] font-black uppercase tracking-[0.5em] text-muted-foreground/40 mb-1">Architect & Lead Developer</span>
+              <div className="flex items-center gap-4">
+                <div className="h-px w-12 bg-primary/30 group-hover:w-20 group-hover:bg-primary transition-all duration-500" />
+                <span className="text-lg font-black uppercase tracking-tight text-foreground group-hover:text-primary transition-colors italic">
+                  Emmanuel Coffie
+                </span>
+              </div>
+            </div>
+            
+            <div className="flex flex-wrap justify-center gap-x-12 gap-y-4">
+              <div className="flex items-center gap-3">
+                <div className="h-2 w-2 rounded-full bg-primary animate-pulse shadow-[0_0_8px_rgba(var(--primary),0.5)]" />
+                <span className="text-[11px] font-bold uppercase tracking-[0.3em] text-muted-foreground/60">STRIDESYNC v4.2</span>
+              </div>
+              <div className="flex items-center gap-3">
+                <div className="h-2 w-2 rounded-full bg-accent" />
+                <span className="text-[11px] font-bold uppercase tracking-[0.3em] text-muted-foreground/60">NEURAL_SECURE</span>
+              </div>
+              <div className="flex items-center gap-3">
+                <div className="h-2 w-2 rounded-full bg-emerald-500" />
+                <span className="text-[11px] font-bold uppercase tracking-[0.3em] text-muted-foreground/60">SYSTEM_OPTIMAL</span>
+              </div>
+            </div>
           </div>
         </footer>
       </div>
