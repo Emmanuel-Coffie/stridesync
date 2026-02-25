@@ -5,7 +5,7 @@ import { SidebarInset, SidebarTrigger } from '@/components/ui/sidebar';
 import { AppSidebar } from '@/components/layout/app-sidebar';
 import { useUser, useAuth, useFirestore } from '@/firebase';
 import { Button } from '@/components/ui/button';
-import { Zap, LogIn, Loader2, Sparkles, Trophy, GraduationCap, ShieldCheck, ArrowRight } from 'lucide-react';
+import { Zap, LogIn, Sparkles, Trophy, GraduationCap, ShieldCheck, ArrowRight } from 'lucide-react';
 import { GoogleAuthProvider, signInWithPopup } from 'firebase/auth';
 import { doc, getDoc, serverTimestamp } from 'firebase/firestore';
 import { setDocumentNonBlocking } from '@/firebase/non-blocking-updates';
@@ -22,10 +22,19 @@ export function AppContent({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     setMounted(true);
+    // 1. Check local storage
     const savedTheme = localStorage.getItem('stride-theme') as 'light' | 'dark' | null;
-    const initialTheme = savedTheme || 'dark';
-    setTheme(initialTheme);
-    document.documentElement.classList.toggle('dark', initialTheme === 'dark');
+    
+    // 2. Fallback to system preference
+    if (savedTheme) {
+      setTheme(savedTheme);
+      document.documentElement.classList.toggle('dark', savedTheme === 'dark');
+    } else {
+      const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const initialTheme = systemPrefersDark ? 'dark' : 'light';
+      setTheme(initialTheme);
+      document.documentElement.classList.toggle('dark', systemPrefersDark);
+    }
   }, []);
 
   const toggleTheme = () => {
@@ -83,69 +92,58 @@ export function AppContent({ children }: { children: ReactNode }) {
     }
   };
 
-  if (!mounted || isUserLoading) {
-    return (
-      <div className="flex flex-col items-center justify-center min-h-screen bg-background">
-        <Loader2 className="h-10 w-10 text-primary animate-spin" />
-      </div>
-    );
-  }
+  // Skip loading visuals for a seamless experience
+  if (!mounted) return null;
 
-  if (!user) {
+  if (!user && !isUserLoading) {
     return (
-      <div className="min-h-screen bg-background relative overflow-hidden flex flex-col items-center justify-center px-4 md:px-10 text-center">
+      <div className="min-h-screen bg-background relative flex flex-col items-center overflow-x-hidden">
         {/* Decorative background elements */}
         <div className="absolute inset-0 hero-gradient pointer-events-none opacity-40" />
-        <div className="absolute top-[-15%] left-[-5%] w-[50%] h-[50%] bg-primary/10 blur-[150px] rounded-full" />
-        <div className="absolute bottom-[-15%] right-[-5%] w-[50%] h-[50%] bg-accent/10 blur-[150px] rounded-full" />
         
-        <div className="max-w-7xl w-full flex flex-col items-center space-y-8 relative z-10 animate-slow-fade">
+        <div className="max-w-7xl w-full flex-1 flex flex-col items-center justify-center px-6 py-12 md:py-24 text-center z-10 animate-in fade-in duration-700">
           {/* Logo Brand Mark */}
-          <div className="flex justify-center">
-            <div className="bg-primary/10 p-4 rounded-[1.5rem] shadow-xl shadow-primary/10 backdrop-blur-md border border-primary/20">
+          <div className="mb-8">
+            <div className="bg-primary/10 p-4 rounded-[1.5rem] shadow-xl shadow-primary/10 backdrop-blur-md border border-primary/20 inline-block">
               <Zap className="h-10 w-10 text-primary" />
             </div>
           </div>
 
           {/* Hero Section */}
-          <div className="space-y-4 max-w-5xl">
+          <div className="space-y-6 max-w-5xl mb-12">
             <div className="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-muted/50 border border-border text-[10px] font-black tracking-[0.3em] text-muted-foreground uppercase">
               <ShieldCheck className="h-3 w-3 text-accent" /> Secure Athlete Access
             </div>
-            <h1 className="text-5xl md:text-8xl font-black tracking-tighter text-foreground leading-[0.9] text-center">
-              EXCELLENCE IN <span className="text-primary italic">MOTION.</span>
+            <h1 className="text-5xl md:text-8xl font-black tracking-tighter text-foreground leading-[0.9] text-center uppercase italic">
+              EXCELLENCE IN <span className="text-primary not-italic">MOTION.</span>
             </h1>
-            <p className="text-lg md:text-2xl text-muted-foreground max-w-2xl mx-auto font-medium leading-tight tracking-tight mt-4">
+            <p className="text-lg md:text-2xl text-muted-foreground max-w-2xl mx-auto font-medium leading-tight tracking-tight">
               Synchronize your academic load and training cycles with the ultimate command center for elite student-athletes.
             </p>
           </div>
 
           {/* Google Sign In Button */}
-          <div className="flex flex-col gap-4 justify-center items-center">
+          <div className="flex flex-col gap-4 justify-center items-center mb-16">
             <Button 
               size="lg" 
               onClick={handleLogin}
               disabled={isLoggingIn}
               className="h-16 px-10 rounded-full bg-foreground text-background font-black text-xl hover:scale-105 transition-all shadow-2xl shadow-foreground/20 group relative overflow-hidden"
             >
-              {isLoggingIn ? (
-                <Loader2 className="mr-3 h-6 w-6 animate-spin" />
-              ) : (
-                <svg className="mr-3 h-5 w-5 fill-current" viewBox="0 0 24 24">
-                  <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
-                  <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
-                  <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" />
-                  <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" />
-                </svg>
-              )}
-              CONTINUE WITH GOOGLE
+              <svg className="mr-3 h-5 w-5 fill-current" viewBox="0 0 24 24">
+                <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
+                <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
+                <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" />
+                <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" />
+              </svg>
+              SIGN IN WITH GOOGLE
               <ArrowRight className="ml-3 h-5 w-5 opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all" />
             </Button>
             <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest opacity-60">Initialize Neural Link to synchronize profile</p>
           </div>
 
           {/* Feature Pillars */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 w-full pt-4">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 w-full max-w-6xl mb-12">
             {[
               { 
                 icon: GraduationCap, 
@@ -163,7 +161,7 @@ export function AppContent({ children }: { children: ReactNode }) {
                 desc: "AI-driven scheduling calibrated for peak performance. Balance your duality." 
               }
             ].map((feature, i) => (
-              <div key={i} className="p-6 rounded-[2rem] bg-card/30 backdrop-blur-2xl border border-white/5 text-left space-y-4 hover:border-primary/30 transition-all group relative overflow-hidden">
+              <div key={i} className="p-8 rounded-[2rem] bg-card/30 backdrop-blur-2xl border border-white/5 text-left space-y-4 hover:border-primary/30 transition-all group relative overflow-hidden">
                 <div className="p-3.5 rounded-2xl bg-primary/5 w-fit border border-primary/10">
                   <feature.icon className="h-6 w-6 text-primary" />
                 </div>
@@ -175,7 +173,7 @@ export function AppContent({ children }: { children: ReactNode }) {
         </div>
 
         {/* Tactical Footer */}
-        <footer className="w-full mt-auto px-6 py-8 border-t border-border/20 bg-background/50 backdrop-blur-md">
+        <footer className="w-full px-6 py-8 border-t border-border/20 bg-background/50 backdrop-blur-md">
           <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
             <div className="flex flex-col items-center md:items-start gap-1">
               <span className="text-[9px] font-black uppercase tracking-[0.4em] text-muted-foreground/50 mb-0.5">Architect & Lead Developer</span>
@@ -205,6 +203,9 @@ export function AppContent({ children }: { children: ReactNode }) {
     );
   }
 
+  // If loading or user authenticated, show the app layout (or a blank state if loading)
+  if (isUserLoading) return null;
+
   return (
     <>
       <AppSidebar theme={theme} onToggleTheme={toggleTheme} />
@@ -224,7 +225,7 @@ export function AppContent({ children }: { children: ReactNode }) {
           </div>
         </header>
         <div className="flex-1 flex flex-col items-center bg-background">
-          <main className="w-full max-w-7xl px-6 py-8 md:py-16 animate-slow-fade">
+          <main className="w-full max-w-7xl px-6 py-8 md:py-16 animate-in fade-in duration-500">
             {children}
           </main>
         </div>

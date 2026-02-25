@@ -109,7 +109,7 @@ export function AppSidebar({ theme, onToggleTheme }: AppSidebarProps) {
           variant="ghost" 
           size="icon" 
           onClick={onToggleTheme}
-          className="w-full h-11 rounded-xl bg-muted/50 hover:bg-muted border"
+          className="w-full h-11 rounded-xl bg-muted/50 hover:bg-muted border flex items-center justify-center"
         >
           {theme === 'dark' ? <Sun className="size-5 text-amber-500" /> : <Moon className="size-5 text-primary" />}
         </Button>
