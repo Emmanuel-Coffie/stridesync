@@ -34,6 +34,7 @@ import { doc, getDoc, serverTimestamp } from "firebase/firestore"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
 import { setDocumentNonBlocking } from "@/firebase/non-blocking-updates"
+import { useToast } from "@/hooks/use-toast"
 
 const mainNavItems = [
   {
@@ -69,6 +70,7 @@ export function AppSidebar() {
   const { user, isUserLoading } = useUser()
   const auth = useAuth()
   const db = useFirestore()
+  const { toast } = useToast()
 
   const syncUserProfile = async (authUser: any) => {
     if (!db || !authUser) return;
@@ -98,13 +100,33 @@ export function AppSidebar() {
     try {
       const result = await signInWithPopup(auth, provider);
       await syncUserProfile(result.user);
-    } catch (error) {
-      console.error("Login failed", error);
+      toast({
+        title: "Synchronization Successful",
+        description: `Welcome back, ${result.user.displayName}`,
+      });
+    } catch (error: any) {
+      if (error.code === 'auth/operation-not-allowed') {
+        toast({
+          variant: "destructive",
+          title: "Provider Not Enabled",
+          description: `The ${providerType} sign-in method is not enabled. Please enable it in the Firebase Console under Build > Authentication > Sign-in method.`,
+        });
+      } else {
+        toast({
+          variant: "destructive",
+          title: "Login Failed",
+          description: error.message || "An unexpected error occurred during authentication.",
+        });
+      }
     }
   }
 
   const handleLogout = async () => {
     await signOut(auth)
+    toast({
+      title: "Systems Offline",
+      description: "User session terminated successfully.",
+    });
     router.push('/')
   }
 
